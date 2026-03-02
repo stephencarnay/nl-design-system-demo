@@ -1,0 +1,36 @@
+{
+  "nl": {
+    "tabs": {
+      "list": {
+        "border-color":    { "value": "{nl.border.color}" },
+        "border-width":    { "value": "{nl.border.width.1}" },
+        "gap":             { "value": "{nl.size.1}" }
+      },
+      "tab": {
+        "color":           { "value": "{nl.text.subtle}" },
+        "background-color":{ "value": "{nl.color.transparent}" },
+        "padding-block":   { "value": "{nl.size.3}" },
+        "padding-inline":  { "value": "{nl.size.4}" },
+        "font-size":       { "value": "{nl.font.size.base}" },
+        "font-weight":     { "value": "{nl.font.weight.medium}" },
+        "border-radius":   { "value": "{nl.border.radius.base}" },
+        "selected": {
+          "color":                    { "value": "{nl.action.primary.background-color}" },
+          "indicator-color":          { "value": "{nl.action.primary.background-color}" },
+          "indicator-width":          { "value": "{nl.border.width.2}" }
+        },
+        "hover": {
+          "color":            { "value": "{nl.text.color}" },
+          "background-color": { "value": "{nl.surface.subtle}" }
+        },
+        "disabled": {
+          "color":            { "value": "{nl.interactive.disabled.color}" }
+        }
+      },
+      "panel": {
+        "padding":         { "value": "{nl.size.4}" },
+        "color":           { "value": "{nl.text.color}" }
+      }
+    }
+  }
+}

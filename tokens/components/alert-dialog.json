@@ -1,0 +1,34 @@
+{
+  "nl": {
+    "alert-dialog": {
+      "backdrop": {
+        "background-color": { "value": "rgba(0,0,0,0.6)" }
+      },
+      "surface": {
+        "background-color": { "value": "{nl.color.white}" },
+        "border-radius":    { "value": "{nl.border.radius.lg}" },
+        "padding":          { "value": "{nl.size.8}" },
+        "max-width":        { "value": "32rem" }
+      },
+      "title": {
+        "font-size":   { "value": "{nl.font.size.xl}" },
+        "font-weight": { "value": "{nl.font.weight.bold}" },
+        "color":       { "value": "{nl.color.gray.900}" },
+        "margin-bottom": { "value": "{nl.size.3}" }
+      },
+      "description": {
+        "font-size":   { "value": "{nl.font.size.base}" },
+        "color":       { "value": "{nl.color.gray.600}" },
+        "margin-bottom": { "value": "{nl.size.6}" }
+      },
+      "actions": {
+        "gap": { "value": "{nl.size.3}" }
+      },
+      "focus": {
+        "outline-color":  { "value": "{nl.focus.outline.color}" },
+        "outline-width":  { "value": "{nl.focus.outline.width}" },
+        "outline-offset": { "value": "{nl.focus.outline.offset}" }
+      }
+    }
+  }
+}

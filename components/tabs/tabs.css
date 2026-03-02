@@ -1,0 +1,117 @@
+/* NL Design System — Tabs Component Tokens */
+
+:host,
+.nl-tabs {
+  /* List */
+  --nl-tabs-list-border-color:    var(--nl-border-color, #d1d5db);
+  --nl-tabs-list-border-width:    var(--nl-border-width-1, 1px);
+  --nl-tabs-list-gap:             var(--nl-size-1, 0.25rem);
+
+  /* Tab */
+  --nl-tabs-tab-color:            var(--nl-text-subtle, #6b7280);
+  --nl-tabs-tab-background-color: transparent;
+  --nl-tabs-tab-padding-block:    var(--nl-size-3, 0.75rem);
+  --nl-tabs-tab-padding-inline:   var(--nl-size-4, 1rem);
+  --nl-tabs-tab-font-size:        var(--nl-font-size-base, 1rem);
+  --nl-tabs-tab-font-weight:      var(--nl-font-weight-medium, 500);
+  --nl-tabs-tab-border-radius:    var(--nl-border-radius-base, 0.375rem);
+
+  /* Selected tab */
+  --nl-tabs-tab-selected-color:           var(--nl-action-primary-background-color, #2563eb);
+  --nl-tabs-tab-selected-indicator-color: var(--nl-action-primary-background-color, #2563eb);
+  --nl-tabs-tab-selected-indicator-width: 2px;
+
+  /* Hover */
+  --nl-tabs-tab-hover-color:            var(--nl-text-color, #111827);
+  --nl-tabs-tab-hover-background-color: var(--nl-surface-subtle, #f9fafb);
+
+  /* Disabled */
+  --nl-tabs-tab-disabled-color: var(--nl-interactive-disabled-color, #9ca3af);
+
+  /* Panel */
+  --nl-tabs-panel-padding:  var(--nl-size-4, 1rem);
+  --nl-tabs-panel-color:    var(--nl-text-color, #111827);
+
+  display: block;
+  font-family: var(--nl-font-family-sans, system-ui, sans-serif);
+}
+
+/* Tab list */
+.nl-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nl-tabs-list-gap);
+  border-bottom: var(--nl-tabs-list-border-width) solid var(--nl-tabs-list-border-color);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Individual tab button */
+.nl-tabs__tab {
+  /* Reset */
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--nl-tabs-tab-background-color);
+  border: none;
+  cursor: pointer;
+
+  /* Layout */
+  display: inline-flex;
+  align-items: center;
+  padding-block:  var(--nl-tabs-tab-padding-block);
+  padding-inline: var(--nl-tabs-tab-padding-inline);
+  border-radius: var(--nl-tabs-tab-border-radius) var(--nl-tabs-tab-border-radius) 0 0;
+
+  /* Text */
+  color:       var(--nl-tabs-tab-color);
+  font-size:   var(--nl-tabs-tab-font-size);
+  font-weight: var(--nl-tabs-tab-font-weight);
+  font-family: inherit;
+  white-space: nowrap;
+
+  /* Selected indicator (bottom border) */
+  border-bottom: var(--nl-tabs-tab-selected-indicator-width) solid transparent;
+  margin-bottom: calc(-1 * var(--nl-tabs-list-border-width));
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.nl-tabs__tab:hover:not([aria-selected="true"]):not([aria-disabled="true"]) {
+  color: var(--nl-tabs-tab-hover-color);
+  background-color: var(--nl-tabs-tab-hover-background-color);
+}
+
+.nl-tabs__tab:focus-visible {
+  outline: var(--nl-focus-outline-width, 3px) solid var(--nl-focus-outline-color, #2563eb);
+  outline-offset: var(--nl-focus-outline-offset, 2px);
+  border-radius: var(--nl-tabs-tab-border-radius);
+}
+
+/* Selected state */
+.nl-tabs__tab[aria-selected="true"] {
+  color: var(--nl-tabs-tab-selected-color);
+  border-bottom-color: var(--nl-tabs-tab-selected-indicator-color);
+  font-weight: var(--nl-font-weight-bold, 700);
+}
+
+/* Disabled state */
+.nl-tabs__tab[aria-disabled="true"] {
+  color:  var(--nl-tabs-tab-disabled-color);
+  cursor: not-allowed;
+}
+
+/* Tab panel */
+.nl-tabs__panel {
+  padding: var(--nl-tabs-panel-padding);
+  color:   var(--nl-tabs-panel-color);
+}
+
+.nl-tabs__panel[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-tabs__tab {
+    transition: none;
+  }
+}

@@ -1,0 +1,116 @@
+/* NL Design System — Switch Component Tokens */
+
+:host,
+.nl-switch {
+  /* Track */
+  --nl-switch-track-background-color:         var(--nl-color-gray-300, #d1d5db);
+  --nl-switch-track-checked-background-color: var(--nl-action-primary-background-color, #2563eb);
+  --nl-switch-track-disabled-background-color:var(--nl-interactive-disabled-background-color, #f3f4f6);
+  --nl-switch-track-border-radius:            var(--nl-border-radius-full, 9999px);
+  --nl-switch-track-width:                    2.75rem;
+  --nl-switch-track-height:                   1.5rem;
+
+  /* Thumb */
+  --nl-switch-thumb-background-color: var(--nl-color-white, #ffffff);
+  --nl-switch-thumb-size:             1.125rem;
+  --nl-switch-thumb-shadow:           0 1px 3px rgba(0,0,0,0.3);
+
+  /* Label */
+  --nl-switch-label-color:            var(--nl-text-color, #111827);
+  --nl-switch-label-disabled-color:   var(--nl-interactive-disabled-color, #9ca3af);
+  --nl-switch-label-font-size:        var(--nl-font-size-base, 1rem);
+  --nl-switch-gap:                    0.75rem;
+
+  /* Animation */
+  --nl-switch-duration:               var(--nl-duration-base, 200ms);
+  --nl-switch-easing:                 var(--nl-easing-base, cubic-bezier(0.4, 0, 0.2, 1));
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nl-switch-gap);
+  cursor: pointer;
+  font-family: var(--nl-font-family-sans, system-ui, sans-serif);
+}
+
+.nl-switch__button {
+  /* Reset button styles */
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: inherit;
+
+  /* The track */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width:  var(--nl-switch-track-width);
+  height: var(--nl-switch-track-height);
+  border-radius: var(--nl-switch-track-border-radius);
+  background-color: var(--nl-switch-track-background-color);
+  transition:
+    background-color var(--nl-switch-duration) var(--nl-switch-easing);
+
+  /* WCAG 2.2: minimum 24x24px touch target */
+  min-width: 44px;
+  min-height: 24px;
+}
+
+/* Focus ring — WCAG 2.1 SC 1.4.11, 2.4.11 */
+.nl-switch__button:focus-visible {
+  outline: var(--nl-focus-outline-width, 3px) solid var(--nl-focus-outline-color, #2563eb);
+  outline-offset: var(--nl-focus-outline-offset, 2px);
+}
+
+/* The thumb */
+.nl-switch__button::after {
+  content: '';
+  position: absolute;
+  left: 0.1875rem; /* 3px */
+  width:  var(--nl-switch-thumb-size);
+  height: var(--nl-switch-thumb-size);
+  border-radius: 50%;
+  background-color: var(--nl-switch-thumb-background-color);
+  box-shadow: var(--nl-switch-thumb-shadow);
+  transition:
+    transform var(--nl-switch-duration) var(--nl-switch-easing);
+}
+
+/* Checked state */
+.nl-switch__button[aria-checked="true"] {
+  background-color: var(--nl-switch-track-checked-background-color);
+}
+
+.nl-switch__button[aria-checked="true"]::after {
+  /* Move thumb to right: track-width - thumb-size - 2*offset = 2.75rem - 1.125rem - 0.375rem */
+  transform: translateX(calc(var(--nl-switch-track-width) - var(--nl-switch-thumb-size) - 0.375rem));
+}
+
+/* Disabled state */
+.nl-switch--disabled .nl-switch__button {
+  background-color: var(--nl-switch-track-disabled-background-color);
+  cursor: not-allowed;
+}
+
+.nl-switch--disabled .nl-switch__label {
+  color: var(--nl-switch-label-disabled-color);
+}
+
+/* Label text */
+.nl-switch__label {
+  color: var(--nl-switch-label-color);
+  font-size: var(--nl-switch-label-font-size);
+  font-weight: var(--nl-font-weight-normal, 400);
+  line-height: 1.5;
+  cursor: inherit;
+  user-select: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .nl-switch__button,
+  .nl-switch__button::after {
+    transition: none;
+  }
+}

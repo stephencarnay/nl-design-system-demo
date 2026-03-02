@@ -1,0 +1,17 @@
+{
+  "nl": {
+    "spinner": {
+      "size":         { "value": "{nl.size.8}" },
+      "color":        { "value": "{nl.action.primary.background-color}" },
+      "track-color":  { "value": "{nl.color.gray.200}" },
+      "border-width": { "value": "{nl.border.width.4}" },
+      "duration":     { "value": "{nl.duration.spin}" },
+      "sm": {
+        "size": { "value": "{nl.size.5}" }
+      },
+      "lg": {
+        "size": { "value": "{nl.size.12}" }
+      }
+    }
+  }
+}

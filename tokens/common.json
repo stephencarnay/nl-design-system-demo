@@ -1,0 +1,58 @@
+{
+  "nl": {
+    "action": {
+      "primary": {
+        "background-color": { "value": "{nl.color.blue.600}" },
+        "color":            { "value": "{nl.color.white}" },
+        "hover": {
+          "background-color": { "value": "{nl.color.blue.700}" }
+        },
+        "active": {
+          "background-color": { "value": "{nl.color.blue.800}" }
+        }
+      },
+      "secondary": {
+        "background-color": { "value": "{nl.color.white}" },
+        "color":            { "value": "{nl.color.blue.700}" },
+        "border-color":     { "value": "{nl.color.blue.600}" }
+      }
+    },
+    "feedback": {
+      "error": {
+        "color":            { "value": "#b91c1c" },
+        "background-color": { "value": "#fee2e2" }
+      },
+      "success": {
+        "color":            { "value": "#15803d" },
+        "background-color": { "value": "#dcfce7" }
+      },
+      "warning": {
+        "color":            { "value": "#92400e" },
+        "background-color": { "value": "#fef3c7" }
+      }
+    },
+    "text": {
+      "color":   { "value": "{nl.color.gray.900}" },
+      "subtle":  { "value": "{nl.color.gray.600}" },
+      "inverse": { "value": "{nl.color.white}" }
+    },
+    "surface": {
+      "background":   { "value": "{nl.color.white}" },
+      "subtle":       { "value": "{nl.color.gray.50}" },
+      "emphasized":   { "value": "{nl.color.gray.100}" }
+    },
+    "border": {
+      "color":     { "value": "{nl.color.gray.300}" },
+      "strong":    { "value": "{nl.color.gray.400}" }
+    },
+    "interactive": {
+      "focus-color":   { "value": "{nl.focus.outline.color}" },
+      "focus-width":   { "value": "{nl.focus.outline.width}" },
+      "focus-offset":  { "value": "{nl.focus.outline.offset}" },
+      "disabled": {
+        "color":            { "value": "{nl.color.gray.400}" },
+        "background-color": { "value": "{nl.color.gray.100}" }
+      }
+    }
+  }
+}

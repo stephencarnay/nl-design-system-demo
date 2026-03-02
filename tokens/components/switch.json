@@ -1,0 +1,28 @@
+{
+  "nl": {
+    "switch": {
+      "track": {
+        "background-color":        { "value": "{nl.color.gray.300}" },
+        "checked-background-color": { "value": "{nl.action.primary.background-color}" },
+        "disabled-background-color":{ "value": "{nl.interactive.disabled.background-color}" },
+        "border-radius":            { "value": "{nl.border.radius.full}" },
+        "width":                    { "value": "2.75rem" },
+        "height":                   { "value": "1.5rem" }
+      },
+      "thumb": {
+        "background-color":         { "value": "{nl.color.white}" },
+        "border-radius":            { "value": "{nl.border.radius.full}" },
+        "size":                     { "value": "1.125rem" },
+        "shadow":                   { "value": "0 1px 3px rgba(0,0,0,0.3)" }
+      },
+      "label": {
+        "color":                    { "value": "{nl.text.color}" },
+        "disabled-color":           { "value": "{nl.interactive.disabled.color}" },
+        "font-size":                { "value": "{nl.font.size.base}" },
+        "gap":                      { "value": "{nl.size.3}" }
+      },
+      "transition-duration":        { "value": "{nl.duration.base}" },
+      "transition-easing":          { "value": "{nl.easing.base}" }
+    }
+  }
+}

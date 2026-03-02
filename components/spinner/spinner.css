@@ -1,0 +1,53 @@
+/* NL Design System — Spinner Component Tokens
+   Maps the 3-tier token JSON to CSS custom properties.
+   Override --nl-spinner-color etc. at brand/org level. */
+
+:host,
+.nl-spinner {
+  /* Component tokens — resolved from brand + common tiers */
+  --nl-spinner-size:         var(--nl-size-8, 2rem);
+  --nl-spinner-color:        var(--nl-action-primary-background-color, #2563eb);
+  --nl-spinner-track-color:  var(--nl-color-gray-200, #e5e7eb);
+  --nl-spinner-border-width: var(--nl-border-width-4, 4px);
+  --nl-spinner-duration:     var(--nl-duration-spin, 750ms);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Size variants */
+.nl-spinner--sm {
+  --nl-spinner-size: var(--nl-size-5, 1.25rem);
+  --nl-spinner-border-width: 3px;
+}
+
+.nl-spinner--lg {
+  --nl-spinner-size: var(--nl-size-12, 3rem);
+  --nl-spinner-border-width: 5px;
+}
+
+/* The visual ring */
+.nl-spinner__ring {
+  display: block;
+  width:  var(--nl-spinner-size);
+  height: var(--nl-spinner-size);
+  border-radius: 50%;
+  border: var(--nl-spinner-border-width) solid var(--nl-spinner-track-color);
+  border-top-color: var(--nl-spinner-color);
+  animation: nl-spinner-rotate var(--nl-spinner-duration) linear infinite;
+}
+
+@keyframes nl-spinner-rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .nl-spinner__ring {
+    animation: none;
+    /* Show a static arc to convey "loading" without motion */
+    border-top-color: var(--nl-spinner-color);
+    border-right-color: var(--nl-spinner-color);
+  }
+}

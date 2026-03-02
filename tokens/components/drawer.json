@@ -1,0 +1,39 @@
+{
+  "nl": {
+    "drawer": {
+      "backdrop": {
+        "background-color": { "value": "rgba(0,0,0,0.5)" }
+      },
+      "panel": {
+        "background-color": { "value": "{nl.color.white}" },
+        "width":            { "value": "28rem" },
+        "max-width":        { "value": "90vw" },
+        "padding":          { "value": "{nl.size.8}" }
+      },
+      "header": {
+        "padding-bottom": { "value": "{nl.size.4}" },
+        "border-color":   { "value": "{nl.color.gray.200}" }
+      },
+      "title": {
+        "font-size":   { "value": "{nl.font.size.xl}" },
+        "font-weight": { "value": "{nl.font.weight.bold}" },
+        "color":       { "value": "{nl.color.gray.900}" }
+      },
+      "close-button": {
+        "size":             { "value": "{nl.size.10}" },
+        "border-radius":    { "value": "{nl.border.radius.base}" },
+        "color":            { "value": "{nl.color.gray.600}" },
+        "hover-background": { "value": "{nl.color.gray.100}" }
+      },
+      "transition": {
+        "duration": { "value": "{nl.duration.slow}" },
+        "easing":   { "value": "{nl.easing.base}" }
+      },
+      "focus": {
+        "outline-color":  { "value": "{nl.focus.outline.color}" },
+        "outline-width":  { "value": "{nl.focus.outline.width}" },
+        "outline-offset": { "value": "{nl.focus.outline.offset}" }
+      }
+    }
+  }
+}

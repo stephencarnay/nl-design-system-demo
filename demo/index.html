@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="nl" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Componenten — NL Design System</title>
+  <style>
+    /* ================================================
+       DESIGN TOKENS — NL Design System docs visual style
+    ================================================ */
+    :root {
+      /* Brand */
+      --nl-docs-header-bg:       #1e1645;
+      --nl-docs-header-border:   #2d2561;
+      --nl-docs-accent:          #5d45d6;
+      --nl-docs-accent-hover:    #4c38b5;
+      --nl-docs-link:            #3b40e8;
+
+      /* Status badge colors */
+      --badge-community-bg:      #d1fae5;
+      --badge-community-color:   #065f46;
+      --badge-candidate-bg:      #dbeafe;
+      --badge-candidate-color:   #1e40af;
+      --badge-help-wanted-bg:    #fef3c7;
+      --badge-help-wanted-color: #92400e;
+      --badge-hall-bg:           #fdf4ff;
+      --badge-hall-color:        #6b21a8;
+
+      /* Tech badge */
+      --badge-tech-bg:           #f1f5f9;
+      --badge-tech-color:        #475569;
+
+      /* Surface */
+      --surface-page:    #f8f9fc;
+      --surface-card:    #ffffff;
+      --surface-sidebar: #ffffff;
+
+      /* Text */
+      --text-primary:   #0f172a;
+      --text-secondary: #475569;
+      --text-subtle:    #94a3b8;
+
+      /* Border */
+      --border-default: #e2e8f0;
+      --border-card:    #e2e8f0;
+
+      /* Spacing */
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+
+      /* Typography */
+      --font-sans: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-size-xs:   0.75rem;
+      --font-size-sm:   0.875rem;
+      --font-size-base: 1rem;
+      --font-size-lg:   1.125rem;
+      --font-size-xl:   1.25rem;
+      --font-size-2xl:  1.5rem;
+      --font-size-3xl:  1.875rem;
+    }
+
+    /* ================================================
+       RESET & BASE
+    ================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--font-size-base);
+      color: var(--text-primary);
+      background: var(--surface-page);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: var(--nl-docs-link); text-decoration: underline; }
+    a:hover { text-decoration: none; }
+
+    /* ================================================
+       SKIP LINK
+    ================================================ */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-4);
+      z-index: 9999;
+      background: var(--nl-docs-accent);
+      color: #fff;
+      padding: var(--space-2) var(--space-4);
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip-link:focus { left: var(--space-4); }
+
+    /* ================================================
+       HEADER
+    ================================================ */
+    .site-header {
+      background: var(--nl-docs-header-bg);
+      border-bottom: 1px solid var(--nl-docs-header-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-header__inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 var(--space-6);
+      display: flex;
+      align-items: center;
+      height: 64px;
+      gap: var(--space-8);
+    }
+
+    .site-header__logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      text-decoration: none;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .site-header__logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--nl-docs-accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: var(--font-size-sm);
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .site-header__logo-text {
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .site-header__logo-text small {
+      display: block;
+      font-weight: 400;
+      opacity: 0.7;
+      font-size: var(--font-size-xs);
+    }
+
+    .site-header__nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      flex: 1;
+    }
+
+    .site-header__nav-link {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+      padding: var(--space-2) var(--space-3);
+      border-radius: 6px;
+      transition: color 150ms, background 150ms;
+    }
+
+    .site-header__nav-link:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .site-header__nav-link[aria-current="page"] {
+      color: #fff;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .site-header__search {
+      margin-left: auto;
+    }
+
+    .site-header__search-input {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      color: #fff;
+      font-family: inherit;
+      font-size: var(--font-size-sm);
+      padding: var(--space-2) var(--space-3);
+      width: 220px;
+      outline: none;
+      transition: background 150ms, border-color 150ms;
+    }
+
+    .site-header__search-input::placeholder { color: rgba(255,255,255,0.5); }
+
+    .site-header__search-input:focus {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    /* ================================================
+       PAGE LAYOUT
+    ================================================ */
+    .page-layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-6);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+
+    /* ================================================
+       SIDEBAR / FILTERS
+    ================================================ */
+    .sidebar {
+      background: var(--surface-sidebar);
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      padding: var(--space-5);
+      position: sticky;
+      top: 80px;
+    }
+
+    .sidebar__group { margin-bottom: var(--space-6); }
+    .sidebar__group:last-child { margin-bottom: 0; }
+
+    .sidebar__group-title {
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-subtle);
+      margin-bottom: var(--space-3);
+    }
+
+    .sidebar__filter {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-1) 0;
+      cursor: pointer;
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      user-select: none;
+    }
+
+    .sidebar__filter input[type="checkbox"] {
+      accent-color: var(--nl-docs-accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sidebar__filter:hover { color: var(--text-primary); }
+
+    .sidebar__filter-count {
+      margin-left: auto;
+      font-size: var(--font-size-xs);
+      color: var(--text-subtle);
+      background: var(--surface-page);
+      padding: 1px 6px;
+      border-radius: 9999px;
+    }
+
+    .sidebar__reset {
+      font-size: var(--font-size-xs);
+      color: var(--nl-docs-link);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+      margin-top: var(--space-2);
+    }
+
+    /* ================================================
+       MAIN CONTENT
+    ================================================ */
+    .main-content {}
+
+    .page-header {
+      margin-bottom: var(--space-6);
+    }
+
+    .page-header__title {
+      font-size: var(--font-size-3xl);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .page-header__description {
+      font-size: var(--font-size-base);
+      color: var(--text-secondary);
+      max-width: 60ch;
+      line-height: 1.6;
+    }
+
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .results-bar__count {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    .results-bar__count strong {
+      color: var(--text-primary);
+    }
+
+    /* ================================================
+       COMPONENT GRID
+    ================================================ */
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .component-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 150ms, border-color 150ms;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .component-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .component-card[data-built="true"] {
+      border-color: var(--nl-docs-accent);
+    }
+
+    .component-card__thumbnail {
+      height: 120px;
+      background: var(--surface-page);
+      border-bottom: 1px solid var(--border-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .component-card__thumbnail--community { background: #f0fdf4; }
+    .component-card__thumbnail--candidate { background: #eff6ff; }
+    .component-card__thumbnail--help-wanted { background: #fffbeb; }
+
+    .component-card__body {
+      padding: var(--space-4);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .component-card__header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .component-card__name {
+      font-size: var(--font-size-base);
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .component-card__description {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .component-card__footer {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      margin-top: var(--space-2);
+    }
+
+    /* ================================================
+       STATUS BADGES
+    ================================================ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge--community {
+      background: var(--badge-community-bg);
+      color: var(--badge-community-color);
+    }
+
+    .badge--candidate {
+      background: var(--badge-candidate-bg);
+      color: var(--badge-candidate-color);
+    }
+
+    .badge--help-wanted {
+      background: var(--badge-help-wanted-bg);
+      color: var(--badge-help-wanted-color);
+    }
+
+    .badge--hall {
+      background: var(--badge-hall-bg);
+      color: var(--badge-hall-color);
+    }
+
+    .badge--tech {
+      background: var(--badge-tech-bg);
+      color: var(--badge-tech-color);
+      font-weight: 500;
+      font-size: 0.6rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .badge--built {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    /* ================================================
+       THUMBNAIL ILLUSTRATIONS (CSS-only)
+    ================================================ */
+
+    /* Generic block placeholder */
+    .thumb-placeholder {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      max-width: 180px;
+    }
+
+    .thumb-line {
+      height: 8px;
+      border-radius: 4px;
+      background: #cbd5e1;
+    }
+
+    .thumb-line--short { width: 60%; }
+    .thumb-line--med   { width: 80%; }
+    .thumb-line--full  { width: 100%; }
+    .thumb-line--dark  { background: #94a3b8; }
+
+    /* Button thumbnail */
+    .thumb-button {
+      padding: 8px 20px;
+      border-radius: 4px;
+      background: var(--nl-docs-accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Spinner thumbnail */
+    .thumb-spinner {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 4px solid #e2e8f0;
+      border-top-color: var(--nl-docs-accent);
+      animation: spin 750ms linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .thumb-spinner { animation: none; border-right-color: var(--nl-docs-accent); }
+    }
+
+    /* Switch thumbnail */
+    .thumb-switch {
+      width: 44px;
+      height: 24px;
+      border-radius: 12px;
+      background: var(--nl-docs-accent);
+      position: relative;
+    }
+
+    .thumb-switch::after {
+      content: '';
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    /* Tabs thumbnail */
+    .thumb-tabs {
+      width: 100%;
+      max-width: 180px;
+    }
+
+    .thumb-tabs__list {
+      display: flex;
+      gap: 4px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+
+    .thumb-tab {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 3px 3px 0 0;
+      color: #94a3b8;
+    }
+
+    .thumb-tab--active {
+      color: var(--nl-docs-accent);
+      border-bottom: 2px solid var(--nl-docs-accent);
+      margin-bottom: -6px;
+      font-weight: 600;
+    }
+
+    .thumb-tabs__panel {
+      padding: 6px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Accordion thumbnail */
+    .thumb-accordion { width: 100%; max-width: 180px; }
+    .thumb-accordion-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #475569;
+    }
+    .thumb-accordion-item::after {
+      content: '›';
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* Alert thumbnail */
+    .thumb-alert {
+      width: 100%;
+      max-width: 180px;
+      border-left: 3px solid #3b82f6;
+      background: #eff6ff;
+      padding: 8px 10px;
+      border-radius: 0 4px 4px 0;
+      font-size: 10px;
+      color: #1e40af;
+    }
+
+    /* Checkbox thumbnail */
+    .thumb-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #475569;
+    }
+    .thumb-checkbox-box {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--nl-docs-accent);
+      border-radius: 3px;
+      background: var(--nl-docs-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .thumb-checkbox-box::after {
+      content: '✓';
+      color: #fff;
+      font-size: 10px;
+    }
+
+    /* Input thumbnail */
+    .thumb-input {
+      width: 100%;
+      max-width: 160px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-size: 10px;
+      color: #94a3b8;
+      background: #fff;
+    }
+
+    /* Avatar thumbnail */
+    .thumb-avatar-group { display: flex; gap: -4px; }
+    .thumb-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--nl-docs-accent);
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Badge thumbnail */
+    .thumb-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Progress thumbnail */
+    .thumb-progress {
+      width: 100%;
+      max-width: 160px;
+    }
+    .thumb-progress__track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .thumb-progress__fill {
+      height: 100%;
+      width: 65%;
+      background: var(--nl-docs-accent);
+      border-radius: 4px;
+    }
+
+    /* ================================================
+       EMPTY STATE
+    ================================================ */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem var(--space-4);
+      color: var(--text-secondary);
+    }
+
+    .empty-state__icon {
+      font-size: 2rem;
+      margin-bottom: var(--space-3);
+      opacity: 0.4;
+    }
+
+    /* ================================================
+       FOOTER
+    ================================================ */
+    .site-footer {
+      background: #fff;
+      border-top: 1px solid var(--border-default);
+      padding: var(--space-8) var(--space-6);
+      margin-top: var(--space-8);
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: var(--font-size-sm);
+    }
+
+    .site-footer a { color: var(--nl-docs-link); }
+
+    /* ================================================
+       HIDDEN (filter)
+    ================================================ */
+    .component-card[hidden] { display: none; }
+
+    /* ================================================
+       RESPONSIVE
+    ================================================ */
+    @media (max-width: 900px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .site-header__nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Ga naar hoofdinhoud</a>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" role="banner">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-header__logo" aria-label="NL Design System — naar de homepage">
+        <div class="site-header__logo-mark" aria-hidden="true">NL</div>
+        <div class="site-header__logo-text">
+          NL Design System
+          <small>Design &amp; Development</small>
+        </div>
+      </a>
+
+      <nav class="site-header__nav" aria-label="Hoofdnavigatie">
+        <a href="#" class="site-header__nav-link">Handboek</a>
+        <a href="#" class="site-header__nav-link">Richtlijnen</a>
+        <a href="index.html" class="site-header__nav-link" aria-current="page">Componenten</a>
+        <a href="#" class="site-header__nav-link">Voorbeelden</a>
+        <a href="#" class="site-header__nav-link">Community</a>
+        <a href="#" class="site-header__nav-link">Project</a>
+      </nav>
+
+      <div class="site-header__search">
+        <label for="header-search" class="visually-hidden">Zoek componenten</label>
+        <input
+          id="header-search"
+          type="search"
+          class="site-header__search-input"
+          placeholder="Zoek componenten..."
+          autocomplete="off"
+          oninput="filterComponents()"
+          aria-controls="component-grid"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== PAGE LAYOUT ===== -->
+  <div class="page-layout">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" aria-label="Filters">
+
+      <div class="sidebar__group">
+        <p class="sidebar__group-title" id="filter-status-label">Status</p>
+        <fieldset style="border:none;padding:0" aria-labelledby="filter-status-label">
+          <label class="sidebar__filter">
+            <input type="checkbox" name="status" value="community" checked onchange="filterComponents()" />
+            Community
+            <span class="sidebar__filter-count" id="count-community">0</span>
+          </label>
+          <label class="sidebar__filter">
+            <input type="checkbox" name="status" value="candidate" checked onchange="filterComponents()" />
+            Candidate
+            <span class="sidebar__filter-count" id="count-candidate">0</span>
+          </label>
+          <label class="sidebar__filter">
+            <input type="checkbox" name="status" value="help-wanted" checked onchange="filterComponents()" />
+            Help Wanted
+            <span class="sidebar__filter-count" id="count-help-wanted">0</span>
+          </label>
+          <label class="sidebar__filter">
+            <input type="checkbox" name="status" value="hall-of-fame" checked onchange="filterComponents()" />
+            Hall of Fame
+            <span class="sidebar__filter-count" id="count-hall-of-fame">0</span>
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="sidebar__group">
+        <p class="sidebar__group-title" id="filter-tech-label">Implementatie</p>
+        <fieldset style="border:none;padding:0" aria-labelledby="filter-tech-label">
+          <label class="sidebar__filter">
+            <input type="checkbox" name="tech" value="css" checked onchange="filterComponents()" />
+            CSS
+          </label>
+          <label class="sidebar__filter">
+            <input type="checkbox" name="tech" value="html" checked onchange="filterComponents()" />
+            HTML
+          </label>
+          <label class="sidebar__filter">
+            <input type="checkbox" name="tech" value="web-component" checked onchange="filterComponents()" />
+            Web Component
+          </label>
+          <label class="sidebar__filter">
+            <input type="checkbox" name="tech" value="react" checked onchange="filterComponents()" />
+            React
+          </label>
+          <label class="sidebar__filter">
+            <input type="checkbox" name="tech" value="vue" checked onchange="filterComponents()" />
+            Vue
+          </label>
+          <label class="sidebar__filter">
+            <input type="checkbox" name="tech" value="angular" checked onchange="filterComponents()" />
+            Angular
+          </label>
+        </fieldset>
+      </div>
+
+      <button class="sidebar__reset" onclick="resetFilters()">Alle filters wissen</button>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <main id="main-content" class="main-content">
+
+      <div class="page-header">
+        <h1 class="page-header__title">Componenten</h1>
+        <p class="page-header__description">
+          Overzicht van alle NL Design System componenten. Componenten zijn georganiseerd op status:
+          van <strong>Community</strong> (stabiel en in gebruik) tot <strong>Help Wanted</strong>
+          (open voor bijdragen).
+        </p>
+      </div>
+
+      <div class="results-bar">
+        <p class="results-bar__count" aria-live="polite" aria-atomic="true">
+          <strong id="results-count">0</strong> componenten
+        </p>
+      </div>
+
+      <div class="component-grid" id="component-grid" role="list">
+        <!-- Cards are rendered by JS -->
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>
+      <a href="https://nldesignsystem.nl" target="_blank" rel="noopener">NL Design System</a>
+      &mdash; Een initiatief van <a href="https://ictu.nl" target="_blank" rel="noopener">ICTU</a>
+      in opdracht van het Ministerie van Binnenlandse Zaken en Koninkrijksrelaties.
+    </p>
+    <p style="margin-top:0.5rem; color: #94a3b8">
+      Demo gebouwd met <strong>Claude Code</strong> + <strong>Figma MCP</strong>
+    </p>
+  </footer>
+
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  </style>
+
+  <script>
+    /* =====================================================
+       COMPONENT DATA — all 94 NL Design System components
+    ===================================================== */
+    const components = [
+      /* ---- COMMUNITY ---- */
+      {
+        name: 'Accordion',
+        slug: 'accordion',
+        status: 'community',
+        description: 'Verbergt of toont gerelateerde inhoud via een klikbare kopregel.',
+        tech: ['css', 'html', 'web-component', 'react'],
+        thumb: 'accordion'
+      },
+      {
+        name: 'Action Group',
+        slug: 'action-group',
+        status: 'community',
+        description: 'Groepeert een reeks actieknoppen of links bij elkaar.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Alert',
+        slug: 'alert',
+        status: 'community',
+        description: 'Toont een melding van succes, waarschuwing, fout of informatie.',
+        tech: ['css', 'html', 'web-component', 'react'],
+        thumb: 'alert'
+      },
+      {
+        name: 'Avatar',
+        slug: 'avatar',
+        status: 'community',
+        description: 'Toont een gebruikersafbeelding of initialen als profielweergave.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'avatar'
+      },
+      {
+        name: 'Blockquote',
+        slug: 'blockquote',
+        status: 'community',
+        description: 'Markeert een lang citaat van een externe bron.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Breadcrumb Navigation',
+        slug: 'breadcrumb-navigation',
+        status: 'community',
+        description: 'Toont de hiërarchische locatie van de huidige pagina.',
+        tech: ['css', 'html', 'web-component', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Card as Link',
+        slug: 'card-as-link',
+        status: 'community',
+        description: 'Een kaartcomponent waarbij de gehele kaart klikbaar is als link.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Checkbox',
+        slug: 'checkbox',
+        status: 'community',
+        description: 'Laat gebruikers één of meerdere opties selecteren uit een lijst.',
+        tech: ['css', 'html', 'web-component', 'react'],
+        thumb: 'checkbox'
+      },
+      {
+        name: 'Checkbox Group',
+        slug: 'checkbox-group',
+        status: 'community',
+        description: 'Groepeert meerdere selectievakjes met een gedeeld label.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'checkbox'
+      },
+      {
+        name: 'Date Input',
+        slug: 'date-input',
+        status: 'community',
+        description: 'Invoerveld voor het invoeren van een datum.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'input'
+      },
+      {
+        name: 'Description List',
+        slug: 'description-list',
+        status: 'community',
+        description: 'Geeft term-waarde paren weer, zoals sleutel-waarde metadata.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Dot Badge',
+        slug: 'dot-badge',
+        status: 'community',
+        description: 'Een kleine stip die een status of ongelezen melding aangeeft.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'badge'
+      },
+      {
+        name: 'Fieldset',
+        slug: 'fieldset',
+        status: 'community',
+        description: 'Groepeert gerelateerde formuliervelden met een legenda.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Figure',
+        slug: 'figure',
+        status: 'community',
+        description: 'Wrapper voor afbeeldingen of diagrammen met optioneel bijschrift.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'File Input',
+        slug: 'file-input',
+        status: 'community',
+        description: 'Laat gebruikers bestanden uploaden via een invoergebied.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'input'
+      },
+      {
+        name: 'Form Field',
+        slug: 'form-field',
+        status: 'community',
+        description: 'Combineert label, invoer, beschrijving en foutmelding.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'input'
+      },
+      {
+        name: 'Form Field Description',
+        slug: 'form-field-description',
+        status: 'community',
+        description: 'Geeft aanvullende informatie bij een formulierveld.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Form Field Error Message',
+        slug: 'form-field-error-message',
+        status: 'community',
+        description: 'Toont een validatiefout bij een formulierveld.',
+        tech: ['css', 'html'],
+        thumb: 'alert'
+      },
+      {
+        name: 'Form Field Label',
+        slug: 'form-field-label',
+        status: 'community',
+        description: 'Toegankelijk label voor een formulierveld.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Form Summary',
+        slug: 'form-summary',
+        status: 'community',
+        description: 'Overzicht van alle validatiefouten in een formulier.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'alert'
+      },
+      {
+        name: 'Heading Group',
+        slug: 'heading-group',
+        status: 'community',
+        description: 'Groepeert een hoofdkop met een ondertitel of teaser.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Icon',
+        slug: 'icon',
+        status: 'community',
+        description: 'Schaalbaar SVG-pictogram met toegankelijkheidsondersteuning.',
+        tech: ['css', 'html', 'web-component', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Image',
+        slug: 'image',
+        status: 'community',
+        description: 'Responsive afbeelding met toegankelijk alt-attribuut.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Link List',
+        slug: 'link-list',
+        status: 'community',
+        description: 'Geordende lijst van links, veelgebruikt in navigatie en overzichten.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Modal Dialog',
+        slug: 'modal-dialog',
+        status: 'community',
+        description: 'Dialoogvenster dat de aandacht trekt voor een cruciale actie.',
+        tech: ['css', 'html', 'web-component', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Ordered List',
+        slug: 'ordered-list',
+        status: 'community',
+        description: 'Genummerde lijst voor stapsgewijze of gerangschikte inhoud.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Page Footer',
+        slug: 'page-footer',
+        status: 'community',
+        description: 'Voettekst van de pagina met organisatie- en navigatielinks.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Page Header',
+        slug: 'page-header',
+        status: 'community',
+        description: 'Paginaheader met logo, navigatie en optionele zoekfunctie.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Password Input',
+        slug: 'password-input',
+        status: 'community',
+        description: 'Invoerveld voor wachtwoorden met tonen/verbergen functie.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'input'
+      },
+      {
+        name: 'Radio Button',
+        slug: 'radio-button',
+        status: 'community',
+        description: 'Laat gebruikers één optie kiezen uit een groep opties.',
+        tech: ['css', 'html', 'web-component', 'react'],
+        thumb: 'checkbox'
+      },
+      {
+        name: 'Select',
+        slug: 'select',
+        status: 'community',
+        description: 'Vervolgkeuzemenu voor het selecteren van één optie uit een lijst.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'input'
+      },
+      {
+        name: 'Separator',
+        slug: 'separator',
+        status: 'community',
+        description: 'Horizontale scheidingslijn om inhoud visueel te verdelen.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Side Navigation',
+        slug: 'side-navigation',
+        status: 'community',
+        description: 'Zijdelingse navigatie voor hiërarchische paginastructuren.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Status Badge',
+        slug: 'status-badge',
+        status: 'community',
+        description: 'Label dat de status van een object of proces aangeeft.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'badge'
+      },
+      {
+        name: 'Table',
+        slug: 'table',
+        status: 'community',
+        description: 'Toegankelijke tabel voor het weergeven van gestructureerde data.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Text Area',
+        slug: 'text-area',
+        status: 'community',
+        description: 'Meervoudig invoerveld voor langere tekstinhoud.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'input'
+      },
+      {
+        name: 'Text Input',
+        slug: 'text-input',
+        status: 'community',
+        description: 'Enkelvoudig invoerveld voor korte tekstinvoer.',
+        tech: ['css', 'html', 'web-component', 'react'],
+        thumb: 'input'
+      },
+      {
+        name: 'Unordered List',
+        slug: 'unordered-list',
+        status: 'community',
+        description: 'Ongeordende lijst met opsommingstekens voor groepen items.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+
+      /* ---- CANDIDATE ---- */
+      {
+        name: 'Button',
+        slug: 'button',
+        status: 'candidate',
+        description: 'Interactief element voor het uitvoeren van acties.',
+        tech: ['css', 'html', 'web-component', 'react'],
+        thumb: 'button'
+      },
+      {
+        name: 'Code',
+        slug: 'code',
+        status: 'candidate',
+        description: 'Inline weergave van programmacode of technische termen.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Code Block',
+        slug: 'code-block',
+        status: 'candidate',
+        description: 'Blokweergave van meerdere regels programmacode.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Color Sample',
+        slug: 'color-sample',
+        status: 'candidate',
+        description: 'Kleurmonster voor het weergeven van kleurwaarden.',
+        tech: ['css', 'html'],
+        thumb: 'badge'
+      },
+      {
+        name: 'Data Badge',
+        slug: 'data-badge',
+        status: 'candidate',
+        description: 'Compact label voor het weergeven van een getal of status.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'badge'
+      },
+      {
+        name: 'Heading',
+        slug: 'heading',
+        status: 'candidate',
+        description: 'Hiërarchische kopteksten voor structurering van pagina-inhoud.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Link',
+        slug: 'link',
+        status: 'candidate',
+        description: 'Navigatielink met toegankelijk focus- en hovergedrag.',
+        tech: ['css', 'html', 'web-component', 'react'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Mark',
+        slug: 'mark',
+        status: 'candidate',
+        description: 'Markeert relevante tekst, bijvoorbeeld in zoekresultaten.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Number Badge',
+        slug: 'number-badge',
+        status: 'candidate',
+        description: 'Cirkelvormig label met een getal, voor meldingen of aantallen.',
+        tech: ['css', 'html', 'react'],
+        thumb: 'badge'
+      },
+      {
+        name: 'Paragraph',
+        slug: 'paragraph',
+        status: 'candidate',
+        description: 'Standaard alineatekst met leesbare regellengte en regelafstand.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Skip Link',
+        slug: 'skip-link',
+        status: 'candidate',
+        description: 'Verborgen link waarmee toetsenbordgebruikers navigatie overslaan.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Blockquote',
+        slug: 'blockquote-candidate',
+        status: 'candidate',
+        description: 'Blokweergave van citaten met visuele onderscheiding.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Emphasis',
+        slug: 'emphasis',
+        status: 'candidate',
+        description: 'Nadruk op tekst met cursief of vet lettertype.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+
+      /* ---- HELP WANTED ---- */
+      {
+        name: 'Alert Dialog',
+        slug: 'alert-dialog',
+        status: 'help-wanted',
+        description: 'Modaal dialoogvenster dat een kritieke bevestiging vereist.',
+        tech: ['web-component', 'react'],
+        thumb: 'alert',
+        built: true
+      },
+      {
+        name: 'Calendar',
+        slug: 'calendar',
+        status: 'help-wanted',
+        description: 'Kalenderweergave voor het selecteren van een datum of datumbereik.',
+        tech: ['web-component', 'react'],
+        thumb: 'generic',
+        built: true
+      },
+      {
+        name: 'Case Card',
+        slug: 'case-card',
+        status: 'help-wanted',
+        description: 'Kaart voor het weergeven van een zaak of aanvraag.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Contact Timeline',
+        slug: 'contact-timeline',
+        status: 'help-wanted',
+        description: 'Chronologische weergave van contactmomenten of activiteiten.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Data Summary',
+        slug: 'data-summary',
+        status: 'help-wanted',
+        description: 'Samenvatting van gestructureerde gegevens in een overzicht.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Date Input Group',
+        slug: 'date-input-group',
+        status: 'help-wanted',
+        description: 'Groep invoervelden voor dag, maand en jaar afzonderlijk.',
+        tech: [],
+        thumb: 'input'
+      },
+      {
+        name: 'Date Picker',
+        slug: 'date-picker',
+        status: 'help-wanted',
+        description: 'Invoerveld met een kalender-popup voor datumselectie.',
+        tech: ['web-component', 'react'],
+        thumb: 'generic',
+        built: true
+      },
+      {
+        name: 'Dialog',
+        slug: 'dialog',
+        status: 'help-wanted',
+        description: 'Niet-modaal dialoogvenster voor aanvullende informatie.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Drawer',
+        slug: 'drawer',
+        status: 'help-wanted',
+        description: 'Zijpaneel dat vanuit de rand van het scherm inschuift.',
+        tech: ['web-component', 'react'],
+        thumb: 'generic',
+        built: true
+      },
+      {
+        name: 'File',
+        slug: 'file',
+        status: 'help-wanted',
+        description: 'Weergave van een bestand met metadata zoals naam en grootte.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Form Field Label Suffix',
+        slug: 'form-field-label-suffix',
+        status: 'help-wanted',
+        description: 'Toevoeging aan een formulierlabel, zoals (optioneel).',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Form Navigation',
+        slug: 'form-navigation',
+        status: 'help-wanted',
+        description: 'Navigatie voor meerstapsformulieren met voortgangsindicatie.',
+        tech: [],
+        thumb: 'progress'
+      },
+      {
+        name: 'Input Group',
+        slug: 'input-group',
+        status: 'help-wanted',
+        description: 'Combineert invoerveld met prefix, suffix of knop.',
+        tech: [],
+        thumb: 'input'
+      },
+      {
+        name: 'Language Navigation',
+        slug: 'language-navigation',
+        status: 'help-wanted',
+        description: 'Taalschakelaar voor meertalige websites.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Logo',
+        slug: 'logo',
+        status: 'help-wanted',
+        description: 'Organisatielogo met optionele beeldmerk en woordmerk.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Navigation Bar',
+        slug: 'navigation-bar',
+        status: 'help-wanted',
+        description: 'Horizontale navigatiebalk voor primaire paginanavigatie.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Note',
+        slug: 'note',
+        status: 'help-wanted',
+        description: 'Informatieve opmerking die aanvullende context biedt.',
+        tech: [],
+        thumb: 'alert'
+      },
+      {
+        name: 'Notification Banner',
+        slug: 'notification-banner',
+        status: 'help-wanted',
+        description: 'Brede melding bovenaan de pagina voor belangrijke berichten.',
+        tech: [],
+        thumb: 'alert'
+      },
+      {
+        name: 'Number Input',
+        slug: 'number-input',
+        status: 'help-wanted',
+        description: 'Invoerveld voor numerieke waarden met optionele stapknoppen.',
+        tech: [],
+        thumb: 'input'
+      },
+      {
+        name: 'Page Number Navigation',
+        slug: 'page-number-navigation',
+        status: 'help-wanted',
+        description: 'Paginanummering voor het navigeren door meerdere pagina\'s.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Progress Bar',
+        slug: 'progress-bar',
+        status: 'help-wanted',
+        description: 'Visuele voortgangsindicator voor een taak of laadproces.',
+        tech: [],
+        thumb: 'progress'
+      },
+      {
+        name: 'Progress Circle',
+        slug: 'progress-circle',
+        status: 'help-wanted',
+        description: 'Ronde voortgangsindicator als alternatief voor een balk.',
+        tech: [],
+        thumb: 'spinner'
+      },
+      {
+        name: 'Progress List',
+        slug: 'progress-list',
+        status: 'help-wanted',
+        description: 'Stappenlijst met voortgangsmarkering per stap.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Radio Group',
+        slug: 'radio-group',
+        status: 'help-wanted',
+        description: 'Groep keuzerondjes voor het selecteren van één optie.',
+        tech: [],
+        thumb: 'checkbox'
+      },
+      {
+        name: 'Range',
+        slug: 'range',
+        status: 'help-wanted',
+        description: 'Schuifknop voor het selecteren van een waarde binnen een bereik.',
+        tech: [],
+        thumb: 'progress'
+      },
+      {
+        name: 'Rich Text Content',
+        slug: 'rich-text-content',
+        status: 'help-wanted',
+        description: 'Container voor opgemaakte HTML-inhoud uit een CMS.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Select Combobox',
+        slug: 'select-combobox',
+        status: 'help-wanted',
+        description: 'Zoekbare keuzelijst met filterbaar optiemenu.',
+        tech: ['web-component', 'react'],
+        thumb: 'input',
+        built: true
+      },
+      {
+        name: 'Spinner',
+        slug: 'spinner',
+        status: 'help-wanted',
+        description: 'Animerende laadindicator die een achtergrondproces weergeeft.',
+        tech: ['web-component', 'react'],
+        thumb: 'spinner'
+      },
+      {
+        name: 'Strong',
+        slug: 'strong',
+        status: 'help-wanted',
+        description: 'Benadrukt tekst met sterke semantische betekenis.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Subscript',
+        slug: 'subscript',
+        status: 'help-wanted',
+        description: 'Verlaagde tekst voor formules of voetnoten.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Superscript',
+        slug: 'superscript',
+        status: 'help-wanted',
+        description: 'Verhoogde tekst voor exponenten of verwijzingen.',
+        tech: ['css', 'html'],
+        thumb: 'generic'
+      },
+      {
+        name: 'Switch',
+        slug: 'switch',
+        status: 'help-wanted',
+        description: 'Schakelaar voor het in- of uitschakelen van een instelling.',
+        tech: ['web-component', 'react'],
+        thumb: 'switch'
+      },
+      {
+        name: 'Tabs',
+        slug: 'tabs',
+        status: 'help-wanted',
+        description: 'Tabbladen voor het schakelen tussen gerelateerde inhoudssecties.',
+        tech: ['web-component', 'react'],
+        thumb: 'tabs'
+      },
+      {
+        name: 'Task List',
+        slug: 'task-list',
+        status: 'help-wanted',
+        description: 'Controlelijst voor het bijhouden van taken met afvinkvakjes.',
+        tech: [],
+        thumb: 'checkbox'
+      },
+      {
+        name: 'Task Navigation',
+        slug: 'task-navigation',
+        status: 'help-wanted',
+        description: 'Navigatie voor een reeks taken of processtappen.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Toggletip',
+        slug: 'toggletip',
+        status: 'help-wanted',
+        description: 'Informatieballon die verschijnt bij klikken op een hulpknop.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'Video',
+        slug: 'video',
+        status: 'help-wanted',
+        description: 'Video-inbedding met toegankelijke bediening en bijschrift.',
+        tech: [],
+        thumb: 'generic'
+      },
+      {
+        name: 'YouTube Video',
+        slug: 'youtube-video',
+        status: 'help-wanted',
+        description: 'Ingebedde YouTube-videospeler met privacyvriendelijke modus.',
+        tech: [],
+        thumb: 'generic'
+      }
+    ];
+
+    /* =====================================================
+       THUMBNAIL RENDERERS
+    ===================================================== */
+    const thumbs = {
+      accordion: () => `
+        <div class="thumb-accordion" aria-hidden="true">
+          <div class="thumb-accordion-item">Waarom is dit zo?</div>
+          <div class="thumb-accordion-item">Wat zijn de voorwaarden?</div>
+          <div class="thumb-accordion-item">Hoe vraag ik aan?</div>
+        </div>`,
+      alert: (status) => {
+        const colors = { community: '#16a34a', candidate: '#2563eb', 'help-wanted': '#d97706' };
+        const c = colors[status] || '#2563eb';
+        return `<div class="thumb-alert" aria-hidden="true" style="border-left-color:${c};background:${c}14;color:${c}">
+          Uw aanvraag is ingediend.
+        </div>`;
+      },
+      avatar: () => `
+        <div class="thumb-avatar-group" aria-hidden="true">
+          <div class="thumb-avatar" style="background:#5d45d6">JB</div>
+          <div class="thumb-avatar" style="background:#0891b2;margin-left:-8px">KP</div>
+          <div class="thumb-avatar" style="background:#16a34a;margin-left:-8px">MH</div>
+        </div>`,
+      badge: () => `
+        <div style="display:flex;gap:8px;align-items:center" aria-hidden="true">
+          <div class="thumb-badge">3</div>
+          <span class="badge badge--community" style="font-size:10px">Actief</span>
+        </div>`,
+      button: () => `<div class="thumb-button" aria-hidden="true">Aanvragen</div>`,
+      checkbox: () => `
+        <div style="display:flex;flex-direction:column;gap:6px" aria-hidden="true">
+          <div class="thumb-checkbox"><div class="thumb-checkbox-box"></div>Optie A</div>
+          <div class="thumb-checkbox" style="opacity:0.6">
+            <div style="width:16px;height:16px;border:2px solid #cbd5e1;border-radius:3px"></div>Optie B
+          </div>
+        </div>`,
+      input: () => `<div class="thumb-input" aria-hidden="true">Voer tekst in...</div>`,
+      progress: () => `
+        <div class="thumb-progress" aria-hidden="true">
+          <div style="font-size:10px;color:#475569;margin-bottom:4px">65% voltooid</div>
+          <div class="thumb-progress__track">
+            <div class="thumb-progress__fill"></div>
+          </div>
+        </div>`,
+      spinner: () => `<div class="thumb-spinner" aria-hidden="true"></div>`,
+      switch: () => `<div class="thumb-switch" aria-hidden="true"></div>`,
+      tabs: () => `
+        <div class="thumb-tabs" aria-hidden="true">
+          <div class="thumb-tabs__list">
+            <div class="thumb-tab thumb-tab--active">Overzicht</div>
+            <div class="thumb-tab">Documenten</div>
+            <div class="thumb-tab">Status</div>
+          </div>
+          <div class="thumb-tabs__panel">
+            <div class="thumb-line thumb-line--full"></div>
+            <div class="thumb-line thumb-line--med"></div>
+          </div>
+        </div>`,
+      generic: () => `
+        <div class="thumb-placeholder" aria-hidden="true">
+          <div class="thumb-line thumb-line--dark thumb-line--short"></div>
+          <div class="thumb-line thumb-line--full"></div>
+          <div class="thumb-line thumb-line--med"></div>
+        </div>`
+    };
+
+    function renderThumb(comp) {
+      const fn = thumbs[comp.thumb];
+      if (!fn) return thumbs.generic();
+      if (comp.thumb === 'alert') return fn(comp.status);
+      return fn();
+    }
+
+    /* =====================================================
+       STATUS LABELS
+    ===================================================== */
+    const statusLabels = {
+      'community':    { label: 'Community',   cls: 'badge--community' },
+      'candidate':    { label: 'Candidate',   cls: 'badge--candidate' },
+      'help-wanted':  { label: 'Help Wanted', cls: 'badge--help-wanted' },
+      'hall-of-fame': { label: 'Hall of Fame',cls: 'badge--hall' }
+    };
+
+    const thumbnailBgClass = {
+      'community':    'component-card__thumbnail--community',
+      'candidate':    'component-card__thumbnail--candidate',
+      'help-wanted':  'component-card__thumbnail--help-wanted',
+      'hall-of-fame': 'component-card__thumbnail--community'
+    };
+
+    const techLabels = {
+      'css': 'CSS', 'html': 'HTML', 'web-component': 'Web Component',
+      'react': 'React', 'vue': 'Vue', 'angular': 'Angular', 'twig': 'Twig'
+    };
+
+    /* =====================================================
+       RENDER CARDS
+    ===================================================== */
+    function renderCard(comp) {
+      const { label, cls } = statusLabels[comp.status] || statusLabels['help-wanted'];
+      const thumbBg = thumbnailBgClass[comp.status] || '';
+      const href = comp.built ? `component.html?id=${comp.slug}` : '#';
+      const builtBadge = comp.built
+        ? `<span class="badge badge--built">Gebouwd</span>` : '';
+      const techBadges = comp.tech
+        .map(t => `<span class="badge badge--tech">${techLabels[t] || t}</span>`)
+        .join('');
+
+      return `
+        <article
+          class="component-card"
+          role="listitem"
+          data-status="${comp.status}"
+          data-tech="${comp.tech.join(',')}"
+          data-name="${comp.name.toLowerCase()}"
+          ${comp.built ? 'data-built="true"' : ''}
+        >
+          <a href="${href}" style="display:contents;text-decoration:none;color:inherit" ${!comp.built ? 'tabindex="-1" aria-hidden="true"' : ''}>
+            <div class="component-card__thumbnail ${thumbBg}">
+              ${renderThumb(comp)}
+            </div>
+          </a>
+          <div class="component-card__body">
+            <div class="component-card__header">
+              <h2 class="component-card__name">
+                ${comp.built
+                  ? `<a href="${href}" style="color:inherit;text-decoration:none">${comp.name}</a>`
+                  : comp.name}
+              </h2>
+              <span class="badge ${cls}" aria-label="Status: ${label}">${label}</span>
+            </div>
+            <p class="component-card__description">${comp.description}</p>
+            <div class="component-card__footer">
+              ${builtBadge}
+              ${techBadges}
+            </div>
+          </div>
+        </article>`;
+    }
+
+    /* =====================================================
+       FILTER + RENDER
+    ===================================================== */
+    function getActiveStatuses() {
+      return [...document.querySelectorAll('input[name="status"]:checked')]
+        .map(el => el.value);
+    }
+
+    function getActiveTech() {
+      return [...document.querySelectorAll('input[name="tech"]:checked')]
+        .map(el => el.value);
+    }
+
+    function filterComponents() {
+      const query      = (document.getElementById('header-search')?.value || '').toLowerCase().trim();
+      const statuses   = getActiveStatuses();
+      const activeTech = getActiveTech();
+
+      let count = 0;
+      const grid = document.getElementById('component-grid');
+      const cards = grid.querySelectorAll('.component-card');
+
+      cards.forEach(card => {
+        const statusMatch = statuses.includes(card.dataset.status);
+        const techStr     = card.dataset.tech || '';
+        const techMatch   = activeTech.length === 0 || techStr === '' ||
+          activeTech.some(t => techStr.includes(t));
+        const nameMatch   = query === '' || card.dataset.name.includes(query);
+
+        const visible = statusMatch && techMatch && nameMatch;
+        card.hidden = !visible;
+        if (visible) count++;
+      });
+
+      document.getElementById('results-count').textContent = count;
+
+      // Update counts per status
+      ['community', 'candidate', 'help-wanted', 'hall-of-fame'].forEach(s => {
+        const el = document.getElementById(`count-${s}`);
+        if (el) {
+          el.textContent = components.filter(c => c.status === s).length;
+        }
+      });
+
+      // Show empty state
+      let emptyState = grid.querySelector('.empty-state');
+      if (count === 0) {
+        if (!emptyState) {
+          emptyState = document.createElement('div');
+          emptyState.className = 'empty-state';
+          emptyState.innerHTML = `
+            <div class="empty-state__icon" aria-hidden="true">&#9679;</div>
+            <p>Geen componenten gevonden voor de huidige filters.</p>
+            <button onclick="resetFilters()" style="margin-top:1rem;padding:0.5rem 1rem;
+              background:var(--nl-docs-accent);color:#fff;border:none;border-radius:6px;
+              cursor:pointer;font-family:inherit;font-size:0.875rem">
+              Filters wissen
+            </button>`;
+          grid.appendChild(emptyState);
+        }
+        emptyState.style.display = '';
+      } else if (emptyState) {
+        emptyState.style.display = 'none';
+      }
+    }
+
+    function resetFilters() {
+      document.querySelectorAll('input[name="status"], input[name="tech"]')
+        .forEach(el => { el.checked = true; });
+      document.getElementById('header-search').value = '';
+      filterComponents();
+    }
+
+    /* =====================================================
+       INITIAL RENDER
+    ===================================================== */
+    function init() {
+      const grid = document.getElementById('component-grid');
+      grid.innerHTML = components.map(renderCard).join('');
+      filterComponents();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+
+</body>
+</html>

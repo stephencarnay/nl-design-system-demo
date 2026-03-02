@@ -1,0 +1,49 @@
+{
+  "nl": {
+    "select-combobox": {
+      "input": {
+        "border-color":       { "value": "{nl.color.gray.300}" },
+        "border-radius":      { "value": "{nl.border.radius.base}" },
+        "padding-block":      { "value": "{nl.size.2}" },
+        "padding-inline":     { "value": "{nl.size.3}" },
+        "font-size":          { "value": "{nl.font.size.base}" },
+        "hover-border-color": { "value": "{nl.color.gray.400}" },
+        "focus-border-color": { "value": "{nl.action.primary.background-color}" }
+      },
+      "listbox": {
+        "background-color": { "value": "{nl.color.white}" },
+        "border-color":     { "value": "{nl.color.gray.200}" },
+        "border-radius":    { "value": "{nl.border.radius.base}" },
+        "shadow":           { "value": "0 4px 16px rgba(0,0,0,0.10)" },
+        "max-height":       { "value": "16rem" },
+        "z-index":          { "value": "200" }
+      },
+      "option": {
+        "padding-block":  { "value": "{nl.size.2}" },
+        "padding-inline": { "value": "{nl.size.3}" },
+        "font-size":      { "value": "{nl.font.size.base}" },
+        "color":          { "value": "{nl.color.gray.900}" }
+      },
+      "option-hover": {
+        "background-color": { "value": "{nl.color.gray.50}" }
+      },
+      "option-selected": {
+        "background-color": { "value": "{nl.color.blue.100}" },
+        "color":            { "value": "{nl.action.primary.background-color}" },
+        "font-weight":      { "value": "{nl.font.weight.medium}" }
+      },
+      "option-active": {
+        "background-color": { "value": "{nl.color.blue.100}" }
+      },
+      "no-results": {
+        "color":      { "value": "{nl.color.gray.500}" },
+        "font-size":  { "value": "{nl.font.size.sm}" }
+      },
+      "focus": {
+        "outline-color":  { "value": "{nl.focus.outline.color}" },
+        "outline-width":  { "value": "{nl.focus.outline.width}" },
+        "outline-offset": { "value": "{nl.focus.outline.offset}" }
+      }
+    }
+  }
+}

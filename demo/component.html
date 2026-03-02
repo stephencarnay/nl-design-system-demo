@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="nl" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component — NL Design System</title>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <style>
+    /* ================================================
+       DESIGN TOKENS
+    ================================================ */
+    :root {
+      --nl-docs-header-bg:    #1e1645;
+      --nl-docs-header-border:#2d2561;
+      --nl-docs-accent:       #5d45d6;
+      --nl-docs-link:         #3b40e8;
+
+      --badge-community-bg:      #d1fae5; --badge-community-color:   #065f46;
+      --badge-candidate-bg:      #dbeafe; --badge-candidate-color:   #1e40af;
+      --badge-help-wanted-bg:    #fef3c7; --badge-help-wanted-color: #92400e;
+
+      /* Component base tokens */
+      --nl-action-primary-background-color:       #5d45d6;
+      --nl-action-primary-hover-background-color: #4c38b5;
+      --nl-color-gray-50:  #f9fafb; --nl-color-gray-100: #f3f4f6;
+      --nl-color-gray-200: #e5e7eb; --nl-color-gray-300: #d1d5db;
+      --nl-color-gray-400: #9ca3af; --nl-color-gray-500: #6b7280;
+      --nl-color-gray-600: #4b5563; --nl-color-gray-700: #374151;
+      --nl-color-gray-900: #111827; --nl-color-white:    #ffffff;
+      --nl-color-blue-100: #dbeafe;
+      --nl-focus-outline-color: #5d45d6;
+      --nl-focus-outline-width: 3px;
+      --nl-focus-outline-offset: 2px;
+      --nl-border-radius-base: 0.375rem;
+      --nl-border-radius-lg:   0.75rem;
+      --nl-border-radius-full: 9999px;
+      --nl-duration-fast: 150ms;
+      --nl-duration-base: 200ms;
+      --nl-duration-slow: 300ms;
+      --nl-easing-base: cubic-bezier(0.4, 0, 0.2, 1);
+
+      --surface-page:   #f8f9fc;
+      --surface-card:   #ffffff;
+      --text-primary:   #0f172a;
+      --text-secondary: #475569;
+      --text-subtle:    #94a3b8;
+      --border-default: #e2e8f0;
+      --font-sans: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); font-size: 1rem; color: var(--text-primary); background: var(--surface-page); line-height: 1.6; }
+    a { color: var(--nl-docs-link); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ================================================
+       SHARED LAYOUT (same as index.html)
+    ================================================ */
+    .site-header { background: var(--nl-docs-header-bg); border-bottom: 1px solid var(--nl-docs-header-border); position: sticky; top: 0; z-index: 100; }
+    .site-header__inner { max-width: 1440px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; height: 64px; gap: 2rem; }
+    .site-header__logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: #fff; flex-shrink: 0; }
+    .site-header__logo-mark { width: 36px; height: 36px; background: var(--nl-docs-accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.875rem; color: #fff; }
+    .site-header__logo-text { font-size: 0.875rem; font-weight: 600; color: #fff; line-height: 1.2; }
+    .site-header__logo-text small { display: block; font-weight: 400; opacity: 0.7; font-size: 0.75rem; }
+    .site-header__nav { display: flex; align-items: center; gap: 0.25rem; flex: 1; }
+    .site-header__nav-link { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.875rem; font-weight: 500; padding: 0.5rem 0.75rem; border-radius: 6px; transition: color 150ms, background 150ms; }
+    .site-header__nav-link:hover, .site-header__nav-link[aria-current] { color: #fff; background: rgba(255,255,255,0.12); }
+
+    .page-layout { max-width: 1440px; margin: 0 auto; padding: 3rem 1.5rem; display: grid; grid-template-columns: 1fr 240px; gap: 4rem; align-items: start; }
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 2rem; list-style: none; padding: 0; }
+    .breadcrumb li + li::before { content: '/'; color: var(--text-subtle); margin-right: 0.5rem; }
+    .breadcrumb a { color: var(--nl-docs-link); }
+
+    .component-header { margin-bottom: 2.5rem; }
+    .component-header__title-row { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+    .component-header__title { font-size: 2.5rem; font-weight: 800; color: var(--text-primary); line-height: 1.15; }
+    .component-header__description { font-size: 1.125rem; color: var(--text-secondary); max-width: 65ch; line-height: 1.65; }
+
+    .badge { display: inline-flex; align-items: center; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 9999px; white-space: nowrap; flex-shrink: 0; }
+    .badge--help-wanted { background: var(--badge-help-wanted-bg); color: var(--badge-help-wanted-color); }
+    .badge--tech { background: #f1f5f9; color: #475569; font-weight: 500; font-size: 0.65rem; text-transform: none; letter-spacing: 0; }
+
+    .storybook-link { display: flex; align-items: center; gap: 1rem; background: var(--surface-card); border: 1px solid var(--border-default); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 3rem; text-decoration: none; transition: box-shadow 150ms; }
+    .storybook-link:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .storybook-link__icon { width: 48px; height: 48px; flex-shrink: 0; background: #FF4785; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; font-weight: 800; }
+    .storybook-link__label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle); margin-bottom: 0.125rem; }
+    .storybook-link__url { font-size: 0.875rem; color: var(--nl-docs-link); font-weight: 500; }
+    .storybook-link__description { font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.25rem; }
+
+    .page-section { margin-bottom: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-default); }
+    .section-heading { font-size: 1.75rem; font-weight: 700; color: var(--text-primary); margin-bottom: 1.25rem; }
+    .section-heading-2 { font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.75rem; margin-top: 1.5rem; }
+    .section-body { font-size: 1rem; color: var(--text-secondary); line-height: 1.7; }
+    .section-body p + p { margin-top: 0.75rem; }
+    .section-body ul { margin: 0.75rem 0 0.75rem 1.5rem; }
+    .section-body li { margin-bottom: 0.5rem; }
+    .section-body strong { color: var(--text-primary); }
+    .section-body code { background: #f1f5f9; color: #334155; padding: 1px 5px; border-radius: 4px; font-size: 0.875em; font-family: 'Fira Code', monospace; }
+
+    .a11y-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin-top: 1rem; }
+    .a11y-table th { text-align: left; padding: 0.625rem 1rem; background: var(--surface-page); border-bottom: 2px solid var(--border-default); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle); }
+    .a11y-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-default); color: var(--text-secondary); vertical-align: top; }
+    .a11y-table td:first-child { font-weight: 600; color: var(--text-primary); font-family: 'Fira Code', monospace; font-size: 0.8125rem; }
+    .kbd { display: inline-block; background: var(--surface-page); border: 1px solid var(--border-default); border-bottom: 2px solid #cbd5e1; border-radius: 4px; padding: 1px 6px; font-size: 0.75rem; font-family: 'Fira Code', monospace; color: var(--text-primary); }
+
+    .examples-section { background: #e8e8e8; border-radius: 8px; padding: 2.5rem; margin-top: 1.5rem; }
+    .device-frame { background: var(--surface-card); border-radius: 6px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+    .device-frame__header { background: var(--nl-docs-header-bg); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .device-frame__header-brand { display: flex; align-items: center; gap: 0.5rem; color: #fff; font-weight: 700; font-size: 0.875rem; }
+    .device-frame__header-nav { display: flex; gap: 1.5rem; }
+    .device-frame__header-nav span { color: rgba(255,255,255,0.7); font-size: 0.8125rem; }
+    .device-frame__content { padding: 3rem 4rem; }
+    .device-frame__page-title { font-size: 1.75rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.75rem; }
+    .device-frame__page-intro { font-size: 1rem; color: var(--text-secondary); max-width: 55ch; line-height: 1.65; margin-bottom: 2.5rem; }
+    .device-frame__label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle); margin-bottom: 1rem; }
+
+    .token-block { background: #1e1e2e; border-radius: 8px; padding: 1rem 1.25rem; font-family: 'Fira Code', 'Courier New', monospace; font-size: 0.8rem; color: #cdd6f4; overflow-x: auto; line-height: 1.8; margin-top: 1.5rem; }
+    .tok-key { color: #89b4fa; }
+    .tok-val { color: #a6e3a1; }
+    .tok-comment { color: #6c7086; }
+
+    .toc { position: sticky; top: 80px; background: var(--surface-card); border: 1px solid var(--border-default); border-radius: 8px; padding: 1.25rem; }
+    .toc__title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-subtle); margin-bottom: 0.75rem; }
+    .toc__list { list-style: none; }
+    .toc__item { margin-bottom: 0.25rem; }
+    .toc__link { font-size: 0.8125rem; color: var(--text-secondary); text-decoration: none; display: block; padding: 0.25rem 0.75rem; border-left: 2px solid transparent; transition: color 150ms, border-color 150ms; }
+    .toc__link:hover { color: var(--nl-docs-accent); border-left-color: var(--nl-docs-accent); }
+
+    .site-footer { background: #fff; border-top: 1px solid var(--border-default); padding: 2rem 1.5rem; margin-top: 2rem; text-align: center; color: var(--text-secondary); font-size: 0.875rem; }
+
+    /* ================================================
+       DEMO TRIGGER BUTTON (used across all examples)
+    ================================================ */
+    .demo-trigger {
+      padding: 0.625rem 1.25rem;
+      background: var(--nl-action-primary-background-color);
+      color: #fff;
+      border: none;
+      border-radius: var(--nl-border-radius-base);
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background var(--nl-duration-fast);
+    }
+    .demo-trigger:hover { background: var(--nl-action-primary-hover-background-color); }
+    .demo-trigger:focus-visible { outline: var(--nl-focus-outline-width) solid var(--nl-focus-outline-color); outline-offset: var(--nl-focus-outline-offset); }
+    .demo-trigger--secondary {
+      background: transparent;
+      color: var(--nl-action-primary-background-color);
+      border: 2px solid var(--nl-action-primary-background-color);
+    }
+    .demo-trigger--secondary:hover { background: #f3f0ff; }
+
+    /* ================================================
+       ALERT DIALOG COMPONENT
+    ================================================ */
+    .nl-alert-dialog-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      display: flex; align-items: center; justify-content: center; padding: 1rem;
+      z-index: 9000;
+      animation: nl-backdrop-in 200ms var(--nl-easing-base);
+    }
+    @keyframes nl-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+    .nl-alert-dialog-backdrop[hidden] { display: none; }
+
+    .nl-alert-dialog {
+      background: #fff; border-radius: 0.75rem; padding: 2rem;
+      width: 100%; max-width: 32rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      animation: nl-dialog-in 200ms var(--nl-easing-base);
+    }
+    @keyframes nl-dialog-in { from { opacity: 0; transform: scale(0.95) translateY(-8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+    .nl-alert-dialog__icon { width: 3rem; height: 3rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.25rem; font-weight: 700; }
+    .nl-alert-dialog__icon--warning { background: #fef3c7; color: #d97706; }
+    .nl-alert-dialog__icon--danger  { background: #fee2e2; color: #dc2626; }
+
+    .nl-alert-dialog__title { font-size: 1.25rem; font-weight: 700; color: #111827; margin: 0 0 0.75rem; line-height: 1.3; }
+    .nl-alert-dialog__description { font-size: 1rem; color: #4b5563; margin: 0 0 1.5rem; line-height: 1.6; }
+    .nl-alert-dialog__actions { display: flex; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap; }
+
+    .nl-alert-dialog__btn { padding: 0.625rem 1.25rem; border-radius: 0.375rem; font-size: 1rem; font-weight: 500; font-family: inherit; cursor: pointer; border: 2px solid transparent; transition: background var(--nl-duration-fast), border-color var(--nl-duration-fast); min-width: 6rem; }
+    .nl-alert-dialog__btn:focus-visible { outline: var(--nl-focus-outline-width) solid var(--nl-focus-outline-color); outline-offset: var(--nl-focus-outline-offset); }
+    .nl-alert-dialog__btn--cancel { background: transparent; border-color: #d1d5db; color: #374151; }
+    .nl-alert-dialog__btn--cancel:hover { background: #f9fafb; border-color: #9ca3af; }
+    .nl-alert-dialog__btn--danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .nl-alert-dialog__btn--danger:hover { background: #b91c1c; }
+    .nl-alert-dialog__btn--confirm { background: var(--nl-action-primary-background-color); border-color: var(--nl-action-primary-background-color); color: #fff; }
+    .nl-alert-dialog__btn--confirm:hover { background: var(--nl-action-primary-hover-background-color); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nl-alert-dialog-backdrop, .nl-alert-dialog { animation: none; }
+    }
+
+    /* ================================================
+       DRAWER COMPONENT
+    ================================================ */
+    .nl-drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      z-index: 8000;
+      animation: nl-backdrop-in 300ms var(--nl-easing-base);
+    }
+    .nl-drawer-backdrop[hidden] { display: none; }
+    .nl-drawer-backdrop--closing { animation: nl-backdrop-out 300ms var(--nl-easing-base) forwards; }
+    @keyframes nl-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+
+    .nl-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 28rem; max-width: 90vw;
+      background: #fff;
+      box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+      display: flex; flex-direction: column;
+      z-index: 8001;
+      animation: nl-drawer-in 300ms var(--nl-easing-base);
+    }
+    @keyframes nl-drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    .nl-drawer--closing { animation: nl-drawer-out 300ms var(--nl-easing-base) forwards; }
+    @keyframes nl-drawer-out { from { transform: translateX(0); } to { transform: translateX(100%); } }
+    .nl-drawer[hidden] { display: none; }
+
+    .nl-drawer__header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 2rem 1rem; border-bottom: 1px solid #e5e7eb; flex-shrink: 0; }
+    .nl-drawer__title { font-size: 1.25rem; font-weight: 700; color: #111827; margin: 0; }
+    .nl-drawer__close { display: flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 0.375rem; background: transparent; border: none; cursor: pointer; color: #4b5563; font-size: 1.25rem; transition: background var(--nl-duration-fast); }
+    .nl-drawer__close:hover { background: #f3f4f6; }
+    .nl-drawer__close:focus-visible { outline: var(--nl-focus-outline-width) solid var(--nl-focus-outline-color); outline-offset: var(--nl-focus-outline-offset); }
+
+    .nl-drawer__body { flex: 1; overflow-y: auto; padding: 1.5rem 2rem; }
+    .nl-drawer__footer { padding: 1rem 2rem; border-top: 1px solid #e5e7eb; display: flex; gap: 0.75rem; flex-shrink: 0; }
+
+    .nl-drawer__form-row { margin-bottom: 1.25rem; }
+    .nl-drawer__label { display: block; font-size: 0.875rem; font-weight: 600; color: #374151; margin-bottom: 0.375rem; }
+    .nl-drawer__input { width: 100%; border: 1px solid #d1d5db; border-radius: 0.375rem; padding: 0.5rem 0.75rem; font-size: 1rem; font-family: inherit; color: #111827; background: #fff; transition: border-color var(--nl-duration-fast); }
+    .nl-drawer__input:focus { outline: none; border-color: var(--nl-action-primary-background-color); box-shadow: 0 0 0 3px rgba(93,69,214,0.15); }
+    .nl-drawer__select { width: 100%; border: 1px solid #d1d5db; border-radius: 0.375rem; padding: 0.5rem 0.75rem; font-size: 1rem; font-family: inherit; color: #111827; background: #fff; cursor: pointer; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nl-drawer-backdrop, .nl-drawer { animation: none; }
+    }
+
+    /* ================================================
+       CALENDAR COMPONENT
+    ================================================ */
+    .nl-calendar {
+      display: inline-block;
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1rem;
+      user-select: none;
+    }
+    .nl-calendar__nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; gap: 0.5rem; }
+    .nl-calendar__nav-btn { display: flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 0.375rem; background: transparent; border: none; cursor: pointer; color: #374151; font-size: 1rem; transition: background var(--nl-duration-fast); font-family: inherit; }
+    .nl-calendar__nav-btn:hover { background: #f3f4f6; }
+    .nl-calendar__nav-btn:focus-visible { outline: var(--nl-focus-outline-width) solid var(--nl-focus-outline-color); outline-offset: var(--nl-focus-outline-offset); }
+    .nl-calendar__nav-title { flex: 1; text-align: center; font-size: 1rem; font-weight: 700; color: #111827; font-family: inherit; min-width: 12ch; }
+
+    .nl-calendar__grid { width: 100%; border-collapse: collapse; }
+    .nl-calendar__weekday { font-size: 0.75rem; font-weight: 700; color: #6b7280; text-align: center; padding-bottom: 0.5rem; width: 2.25rem; }
+    .nl-calendar__cell { padding: 2px; text-align: center; }
+    .nl-calendar__day { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 9999px; font-size: 0.875rem; color: #111827; background: transparent; border: 2px solid transparent; cursor: pointer; font-family: inherit; transition: background var(--nl-duration-fast), color var(--nl-duration-fast); }
+    .nl-calendar__day:hover:not(:disabled):not([aria-selected="true"]) { background: #f3f4f6; }
+    .nl-calendar__day:focus-visible { outline: var(--nl-focus-outline-width) solid var(--nl-focus-outline-color); outline-offset: var(--nl-focus-outline-offset); }
+    .nl-calendar__day--today { border-color: var(--nl-action-primary-background-color); font-weight: 700; }
+    .nl-calendar__day[aria-selected="true"] { background: var(--nl-action-primary-background-color); color: #fff; border-color: var(--nl-action-primary-background-color); }
+    .nl-calendar__day--outside { color: #9ca3af; }
+    .nl-calendar__day:disabled { color: #d1d5db; cursor: not-allowed; }
+
+    /* ================================================
+       DATE PICKER COMPONENT
+    ================================================ */
+    .nl-date-picker { display: inline-block; position: relative; }
+    .nl-date-picker__field { display: flex; align-items: center; border: 1px solid #d1d5db; border-radius: 0.375rem; background: #fff; transition: border-color var(--nl-duration-fast); }
+    .nl-date-picker__field:hover { border-color: #9ca3af; }
+    .nl-date-picker__field:focus-within { border-color: var(--nl-action-primary-background-color); outline: var(--nl-focus-outline-width) solid var(--nl-focus-outline-color); outline-offset: var(--nl-focus-outline-offset); }
+    .nl-date-picker__input { flex: 1; border: none; outline: none; padding: 0.5rem 0.75rem; font-size: 1rem; font-family: inherit; background: transparent; color: #111827; min-width: 0; width: 12ch; }
+    .nl-date-picker__input::placeholder { color: #9ca3af; }
+    .nl-date-picker__toggle { display: flex; align-items: center; justify-content: center; padding: 0.5rem; background: transparent; border: none; border-left: 1px solid #d1d5db; cursor: pointer; color: #4b5563; font-size: 1rem; transition: background var(--nl-duration-fast); }
+    .nl-date-picker__toggle:hover { background: #f3f4f6; }
+    .nl-date-picker__toggle:focus-visible { outline: var(--nl-focus-outline-width) solid var(--nl-focus-outline-color); outline-offset: var(--nl-focus-outline-offset); }
+    .nl-date-picker__popup { position: absolute; top: calc(100% + 6px); left: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.75rem; box-shadow: 0 8px 24px rgba(0,0,0,0.12); z-index: 200; padding: 0.75rem; animation: nl-popup-in var(--nl-duration-fast) var(--nl-easing-base); }
+    @keyframes nl-popup-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .nl-date-picker__popup[hidden] { display: none; }
+    .nl-date-picker__hint { font-size: 0.75rem; color: #6b7280; padding: 0.5rem 0.5rem 0; border-top: 1px solid #f3f4f6; margin-top: 0.5rem; line-height: 1.5; }
+    .nl-date-picker__error { font-size: 0.875rem; color: #dc2626; margin-top: 0.25rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nl-date-picker__popup { animation: none; }
+    }
+
+    /* ================================================
+       SELECT COMBOBOX COMPONENT
+    ================================================ */
+    .nl-select-combobox { display: inline-block; position: relative; width: 100%; max-width: 360px; }
+    .nl-select-combobox__field { display: flex; align-items: center; border: 1px solid #d1d5db; border-radius: 0.375rem; background: #fff; transition: border-color var(--nl-duration-fast); }
+    .nl-select-combobox__field:focus-within { border-color: var(--nl-action-primary-background-color); outline: var(--nl-focus-outline-width) solid var(--nl-focus-outline-color); outline-offset: var(--nl-focus-outline-offset); }
+    .nl-select-combobox__input { flex: 1; border: none; outline: none; padding: 0.5rem 0.75rem; font-size: 1rem; font-family: inherit; background: transparent; color: #111827; min-width: 0; }
+    .nl-select-combobox__input::placeholder { color: #9ca3af; }
+    .nl-select-combobox__clear { display: flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: transparent; border: none; cursor: pointer; color: #9ca3af; font-size: 0.75rem; margin-right: 0.25rem; transition: background var(--nl-duration-fast), color var(--nl-duration-fast); }
+    .nl-select-combobox__clear:hover { background: #f3f4f6; color: #4b5563; }
+    .nl-select-combobox__indicator { display: flex; align-items: center; padding: 0 0.75rem; color: #6b7280; pointer-events: none; font-size: 0.75rem; }
+    .nl-select-combobox__listbox { position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 0.375rem; box-shadow: 0 4px 16px rgba(0,0,0,0.10); max-height: 16rem; overflow-y: auto; z-index: 200; padding: 0.25rem; list-style: none; animation: nl-popup-in var(--nl-duration-fast) var(--nl-easing-base); }
+    .nl-select-combobox__listbox[hidden] { display: none; }
+    .nl-select-combobox__option { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 0.25rem; font-size: 1rem; color: #111827; cursor: pointer; }
+    .nl-select-combobox__option:hover { background: #f9fafb; }
+    .nl-select-combobox__option--active { background: #dbeafe; }
+    .nl-select-combobox__option[aria-selected="true"] { background: #dbeafe; color: var(--nl-action-primary-background-color); font-weight: 500; }
+    .nl-select-combobox__option-check { margin-left: auto; font-size: 0.875rem; flex-shrink: 0; }
+    .nl-select-combobox__no-results { padding: 0.75rem; color: #6b7280; font-size: 0.875rem; text-align: center; }
+
+    /* ================================================
+       COMPONENT DEMO SECTION STYLES
+    ================================================ */
+    .demo-showcase { background: var(--surface-page); border-radius: 8px; padding: 2rem; margin-bottom: 1.5rem; }
+    .demo-variant-grid { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+    .demo-variant { display: flex; flex-direction: column; gap: 0.5rem; }
+    .demo-variant__label { font-size: 0.7rem; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; }
+    .demo-result { margin-top: 1rem; padding: 0.75rem 1rem; background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; font-size: 0.875rem; color: #15803d; font-weight: 500; }
+    .demo-result[hidden] { display: none; }
+
+    @media (max-width: 900px) {
+      .page-layout { grid-template-columns: 1fr; }
+      .toc { display: none; }
+      .site-header__nav { display: none; }
+      .device-frame__content { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-header__logo" aria-label="NL Design System — naar de homepage">
+        <div class="site-header__logo-mark" aria-hidden="true">NL</div>
+        <div class="site-header__logo-text">NL Design System<small>Design &amp; Development</small></div>
+      </a>
+      <nav class="site-header__nav" aria-label="Hoofdnavigatie">
+        <a href="#" class="site-header__nav-link">Handboek</a>
+        <a href="#" class="site-header__nav-link">Richtlijnen</a>
+        <a href="index.html" class="site-header__nav-link" aria-current="page">Componenten</a>
+        <a href="#" class="site-header__nav-link">Voorbeelden</a>
+        <a href="#" class="site-header__nav-link">Community</a>
+        <a href="#" class="site-header__nav-link">Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-layout" id="main-content">
+    <main>
+      <nav aria-label="Kruimelpad">
+        <ol class="breadcrumb">
+          <li><a href="index.html">Componenten</a></li>
+          <li id="breadcrumb-current" aria-current="page">Laden…</li>
+        </ol>
+      </nav>
+
+      <!-- HEADER -->
+      <div class="component-header">
+        <div class="component-header__title-row">
+          <h1 class="component-header__title" id="comp-title">Laden…</h1>
+          <span class="badge badge--help-wanted">Help Wanted</span>
+        </div>
+        <p class="component-header__description" id="comp-description"></p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem">
+          <span class="badge badge--tech">Web Component</span>
+          <span class="badge badge--tech">React</span>
+        </div>
+      </div>
+
+      <!-- STORYBOOK LINK -->
+      <a class="storybook-link" id="storybook-link" href="#" target="_blank" rel="noopener">
+        <div class="storybook-link__icon">S</div>
+        <div>
+          <p class="storybook-link__label">Volledige documentatie te vinden op:</p>
+          <p class="storybook-link__url" id="storybook-url">storybook.nldesignsystem.nl</p>
+          <p class="storybook-link__description">Interactieve voorbeelden, properties en toegankelijkheidsinformatie in Storybook.</p>
+        </div>
+      </a>
+
+      <!-- FIGMA GUIDELINES -->
+      <section class="page-section" id="figma-guidelines" aria-labelledby="figma-h">
+        <h2 class="section-heading" id="figma-h">Figma-specifieke richtlijnen</h2>
+        <div class="section-body" id="figma-body"></div>
+      </section>
+
+      <!-- ACCESSIBILITY -->
+      <section class="page-section" id="accessibility" aria-labelledby="a11y-h">
+        <h2 class="section-heading" id="a11y-h">Toegankelijkheid</h2>
+        <div class="section-body" id="a11y-body"></div>
+      </section>
+
+      <!-- EXAMPLES -->
+      <section class="page-section" id="examples" aria-labelledby="examples-h">
+        <h2 class="section-heading" id="examples-h">Voorbeelden</h2>
+        <p class="section-body">Klik en interageer met het component hieronder. Alle toetsenbordnavigatie is actief.</p>
+
+        <div class="examples-section">
+          <div class="device-frame">
+            <div class="device-frame__header" aria-hidden="true">
+              <div class="device-frame__header-brand">
+                <div style="width:24px;height:24px;background:rgba(255,255,255,0.2);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:800">NL</div>
+                Mijn Overheid
+              </div>
+              <div class="device-frame__header-nav">
+                <span>Mijn zaken</span><span>Berichten</span><span>Uitloggen</span>
+              </div>
+            </div>
+            <div class="device-frame__content">
+              <h2 class="device-frame__page-title" id="example-page-title">Aanvraag beheren</h2>
+              <p class="device-frame__page-intro" id="example-page-intro">Beheer uw aanvraag en pas uw gegevens aan.</p>
+              <p class="device-frame__label" id="comp-label"></p>
+              <div id="component-output"></div>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-subtle);margin: 1.5rem 0 0.75rem">
+          Token-cascade — <code id="token-file-label" style="font-weight:400;text-transform:none;letter-spacing:0;background:#f1f5f9;padding:1px 5px;border-radius:4px"></code>
+        </p>
+        <div class="token-block" id="token-cascade"></div>
+      </section>
+    </main>
+
+    <aside>
+      <nav class="toc" aria-label="Inhoudsopgave">
+        <p class="toc__title">Op deze pagina</p>
+        <ul class="toc__list">
+          <li class="toc__item"><a href="#figma-guidelines" class="toc__link">Figma-richtlijnen</a></li>
+          <li class="toc__item"><a href="#accessibility" class="toc__link">Toegankelijkheid</a></li>
+          <li class="toc__item"><a href="#examples" class="toc__link">Voorbeelden</a></li>
+        </ul>
+      </nav>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p><a href="https://nldesignsystem.nl" target="_blank" rel="noopener">NL Design System</a> — Demo gebouwd met <strong>Claude Code</strong> + <strong>Figma MCP</strong></p>
+  </footer>
+
+  <!-- ================================================
+       ALERT DIALOG markup (hidden, shown by JS)
+  ================================================ -->
+  <div class="nl-alert-dialog-backdrop" id="alert-dialog-backdrop" hidden
+       role="none" aria-hidden="true" onclick="if(event.target===this)closeAlertDialog()">
+    <div role="alertdialog" aria-modal="true"
+         aria-labelledby="alert-title" aria-describedby="alert-desc"
+         class="nl-alert-dialog" id="alert-dialog-surface">
+      <div class="nl-alert-dialog__icon nl-alert-dialog__icon--danger" aria-hidden="true">✕</div>
+      <h2 class="nl-alert-dialog__title" id="alert-title">Aanvraag intrekken?</h2>
+      <p class="nl-alert-dialog__description" id="alert-desc">
+        Uw aanvraag wordt definitief ingetrokken. De ingediende documenten worden verwijderd
+        en u moet opnieuw beginnen. Deze actie kan niet ongedaan worden gemaakt.
+      </p>
+      <div class="nl-alert-dialog__actions">
+        <button class="nl-alert-dialog__btn nl-alert-dialog__btn--cancel"
+                type="button" id="alert-cancel" onclick="closeAlertDialog()">Annuleren</button>
+        <button class="nl-alert-dialog__btn nl-alert-dialog__btn--danger"
+                type="button" id="alert-confirm" onclick="confirmAlertDialog()">Intrekken</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================
+       DRAWER markup (hidden, shown by JS)
+  ================================================ -->
+  <div class="nl-drawer-backdrop" id="drawer-backdrop" hidden
+       aria-hidden="true" onclick="closeDrawer()"></div>
+  <div class="nl-drawer" id="drawer-panel" hidden
+       role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="nl-drawer__header">
+      <h2 class="nl-drawer__title" id="drawer-title">Persoonsgegevens wijzigen</h2>
+      <button class="nl-drawer__close" type="button" aria-label="Sluiten" id="drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="nl-drawer__body">
+      <div class="nl-drawer__form-row">
+        <label class="nl-drawer__label" for="drawer-naam">Naam</label>
+        <input class="nl-drawer__input" type="text" id="drawer-naam" value="Jan de Vries" autocomplete="name" />
+      </div>
+      <div class="nl-drawer__form-row">
+        <label class="nl-drawer__label" for="drawer-email">E-mailadres</label>
+        <input class="nl-drawer__input" type="email" id="drawer-email" value="jan.devries@example.nl" autocomplete="email" />
+      </div>
+      <div class="nl-drawer__form-row">
+        <label class="nl-drawer__label" for="drawer-telefoon">Telefoonnummer</label>
+        <input class="nl-drawer__input" type="tel" id="drawer-telefoon" value="06 12345678" autocomplete="tel" />
+      </div>
+      <div class="nl-drawer__form-row">
+        <label class="nl-drawer__label" for="drawer-taal">Voorkeurstaal</label>
+        <select class="nl-drawer__select" id="drawer-taal">
+          <option value="nl" selected>Nederlands</option>
+          <option value="en">English</option>
+          <option value="fy">Frysk</option>
+        </select>
+      </div>
+    </div>
+    <div class="nl-drawer__footer">
+      <button class="demo-trigger" type="button" onclick="saveDrawer()">Opslaan</button>
+      <button class="demo-trigger demo-trigger--secondary" type="button" onclick="closeDrawer()">Annuleren</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================
+       COMPONENT DEFINITIONS
+    ===================================================== */
+    const NL_MONTHS = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+    const NL_WEEKDAYS_SHORT = ['Ma','Di','Wo','Do','Vr','Za','Zo'];
+    const NL_WEEKDAYS_LONG  = ['maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag','zondag'];
+
+    const GEMEENTEN = [
+      {value:'amsterdam',label:'Amsterdam'},{value:'rotterdam',label:'Rotterdam'},
+      {value:'den-haag',label:'Den Haag'},{value:'utrecht',label:'Utrecht'},
+      {value:'eindhoven',label:'Eindhoven'},{value:'tilburg',label:'Tilburg'},
+      {value:'groningen',label:'Groningen'},{value:'almere',label:'Almere'},
+      {value:'breda',label:'Breda'},{value:'nijmegen',label:'Nijmegen'},
+      {value:'apeldoorn',label:'Apeldoorn'},{value:'haarlem',label:'Haarlem'},
+      {value:'arnhem',label:'Arnhem'},{value:'zaanstad',label:'Zaanstad'},
+      {value:'amersfoort',label:'Amersfoort'},{value:'haarlemmermeer',label:'Haarlemmermeer'},
+      {value:'s-hertogenbosch',label:"'s-Hertogenbosch"},{value:'zwolle',label:'Zwolle'},
+      {value:'zoetermeer',label:'Zoetermeer'},{value:'leiden',label:'Leiden'},
+      {value:'maastricht',label:'Maastricht'},{value:'dordrecht',label:'Dordrecht'},
+      {value:'ede',label:'Ede'},{value:'westland',label:'Westland'},
+      {value:'emmen',label:'Emmen'},{value:'delft',label:'Delft'},
+      {value:'deventer',label:'Deventer'},{value:'helmond',label:'Helmond'},
+      {value:'alkmaar',label:'Alkmaar'},{value:'leeuwarden',label:'Leeuwarden'},
+    ];
+
+    const components = {
+      'alert-dialog': {
+        name: 'Alert Dialog',
+        description: 'Modaal dialoogvenster dat de gebruiker dwingt een kritieke actie te bevestigen of te annuleren. Vereist altijd een expliciet antwoord vóór verdere interactie mogelijk is.',
+        storybookUrl: 'https://storybook.nldesignsystem.nl/?path=/docs/nl-alert-dialog--docs',
+        figmaBody: `
+          <h3 class="section-heading-2">Eigenschappen</h3>
+          <ul>
+            <li><strong>variant</strong>: <code>default</code> · <code>warning</code> · <code>danger</code> — bepaalt het icoontje en de kleur van de bevestigknop.</li>
+            <li><strong>heading</strong>: Bondige vraagstelling, maximaal één zin.</li>
+            <li><strong>description</strong>: Legt de consequentie uit. Nooit meer dan drie zinnen.</li>
+            <li><strong>confirmLabel</strong> / <strong>cancelLabel</strong>: Gebruik actieve werkwoorden, geen "Ja/Nee".</li>
+          </ul>
+          <h3 class="section-heading-2">Wanneer gebruiken vs. Dialog</h3>
+          <p>Gebruik <strong>Alert Dialog</strong> wanneer de actie <em>destructief of onomkeerbaar</em> is. Gebruik een gewone <strong>Dialog</strong> voor niet-kritieke formulieren of informatieve inhoud waarbij annuleren geen consequenties heeft.</p>
+          <h3 class="section-heading-2">Knopvolgorde</h3>
+          <p>De annuleerknop staat <em>links</em> van de bevestigknop. Dit is consistent met Nederlandse patronen en voorkomt dat gebruikers per ongeluk de destructieve actie uitvoeren.</p>`,
+        a11yBody: `
+          <p>De Alert Dialog voldoet aan <strong>WCAG 2.2 AA</strong> en het <a href="https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/" target="_blank" rel="noopener">ARIA APG Alert Dialog Pattern</a>.</p>
+          <table class="a11y-table">
+            <thead><tr><th>Eigenschap</th><th>Waarde</th><th>Toelichting</th></tr></thead>
+            <tbody>
+              <tr><td>role</td><td><code>alertdialog</code></td><td>Onderscheidt van <code>dialog</code>: directe respons vereist.</td></tr>
+              <tr><td>aria-modal</td><td><code>true</code></td><td>Voorkomt dat screenreaders achtergrondinhoud lezen.</td></tr>
+              <tr><td>aria-labelledby</td><td>heading-ID</td><td>Koppelt dialoog aan zijn koptekst.</td></tr>
+              <tr><td>aria-describedby</td><td>desc-ID</td><td>Koppelt dialoog aan de beschrijvingstekst.</td></tr>
+              <tr><td>Focus</td><td>Eerste knop</td><td>Focus gaat bij openen naar de annuleerknop (veiligst).</td></tr>
+              <tr><td>Toetsenbord</td><td><kbd class="kbd">Tab</kbd> <kbd class="kbd">Esc</kbd></td><td>Tab cycled binnen de dialog; Escape sluit en annuleert.</td></tr>
+              <tr><td>focus-visible</td><td>3px outline</td><td>WCAG 2.4.11 Focus Appearance.</td></tr>
+            </tbody>
+          </table>`,
+        tokenFile: 'tokens/components/alert-dialog.json',
+        tokenCascade: `<span class="tok-comment">// Tier 3 → Tier 2 → Tier 1 resolutie</span>
+<span class="tok-key">nl.alert-dialog.surface.background-color</span>  → <span class="tok-val">nl.color.white</span>                      → <span class="tok-val">#ffffff</span>
+<span class="tok-key">nl.alert-dialog.surface.border-radius</span>     → <span class="tok-val">nl.border.radius.lg</span>                 → <span class="tok-val">0.75rem</span>
+<span class="tok-key">nl.alert-dialog.backdrop.background-color</span> → <span class="tok-val">rgba(0,0,0,0.6)</span>
+<span class="tok-key">nl.alert-dialog.focus.outline-color</span>       → <span class="tok-val">nl.focus.outline.color</span>              → <span class="tok-val">#5d45d6</span>`,
+        render() {
+          return `
+            <div class="demo-showcase">
+              <div class="demo-variant-grid">
+                <div class="demo-variant">
+                  <button class="demo-trigger" id="open-alert-danger" type="button" onclick="openAlertDialog('danger')">
+                    Aanvraag intrekken
+                  </button>
+                  <span class="demo-variant__label">Variant: danger</span>
+                </div>
+                <div class="demo-variant">
+                  <button class="demo-trigger" id="open-alert-warning" type="button" onclick="openAlertDialog('warning')">
+                    Sessie verlengen?
+                  </button>
+                  <span class="demo-variant__label">Variant: warning</span>
+                </div>
+              </div>
+              <div class="demo-result" id="alert-result" hidden></div>
+            </div>`;
+        }
+      },
+
+      'drawer': {
+        name: 'Drawer',
+        description: 'Een zijpaneel dat vanuit de rand van het scherm inschuift. Biedt ruimte voor formulieren, filters of secundaire informatie zonder de gebruiker volledig van de pagina te halen.',
+        storybookUrl: 'https://storybook.nldesignsystem.nl/?path=/docs/nl-drawer--docs',
+        figmaBody: `
+          <h3 class="section-heading-2">Eigenschappen</h3>
+          <ul>
+            <li><strong>side</strong>: <code>right</code> (standaard) · <code>left</code> — kant waaruit de drawer verschijnt.</li>
+            <li><strong>heading</strong>: Verplichte titel in de header.</li>
+            <li><strong>Slot (body)</strong>: Willekeurige inhoud — formuliervelden, lijsten, kaarten.</li>
+            <li><strong>Slot (footer)</strong>: Actieknoppen zoals Opslaan en Annuleren.</li>
+          </ul>
+          <h3 class="section-heading-2">Animatie</h3>
+          <p>De drawer schuift in met een <code>300ms cubic-bezier(0.4, 0, 0.2, 1)</code> transitie. Bij <code>prefers-reduced-motion</code> is de animatie uitgeschakeld en verschijnt de drawer direct.</p>
+          <h3 class="section-heading-2">Scroll-locking</h3>
+          <p>Bij openen wordt <code>overflow: hidden</code> op <code>&lt;body&gt;</code> gezet zodat de achtergrondpagina niet meescrollt. Dit wordt bij sluiten hersteld.</p>`,
+        a11yBody: `
+          <p>De Drawer voldoet aan <strong>WCAG 2.2 AA</strong> en het <a href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" target="_blank" rel="noopener">ARIA APG Dialog Pattern</a>.</p>
+          <table class="a11y-table">
+            <thead><tr><th>Eigenschap</th><th>Waarde</th><th>Toelichting</th></tr></thead>
+            <tbody>
+              <tr><td>role</td><td><code>dialog</code></td><td>Semantisch correcte rol voor een paneel dat actie vraagt.</td></tr>
+              <tr><td>aria-modal</td><td><code>true</code></td><td>Schermlezers browsen alleen binnen de drawer.</td></tr>
+              <tr><td>aria-labelledby</td><td>title-ID</td><td>Koppelt drawer aan zijn koptekst.</td></tr>
+              <tr><td>Focus</td><td>Sluitknop</td><td>Focus gaat bij openen naar de sluitknop.</td></tr>
+              <tr><td>Focus-trap</td><td>Tab / Shift+Tab</td><td>Tab cycled binnen de drawer; achtergrond niet bereikbaar.</td></tr>
+              <tr><td>Toetsenbord</td><td><kbd class="kbd">Esc</kbd></td><td>Sluit de drawer en geeft focus terug aan de triggerknop.</td></tr>
+              <tr><td>scroll-lock</td><td><code>body overflow:hidden</code></td><td>Achtergrond scrollt niet mee bij openen.</td></tr>
+            </tbody>
+          </table>`,
+        tokenFile: 'tokens/components/drawer.json',
+        tokenCascade: `<span class="tok-comment">// Tier 3 → Tier 2 → Tier 1 resolutie</span>
+<span class="tok-key">nl.drawer.panel.background-color</span>  → <span class="tok-val">nl.color.white</span>              → <span class="tok-val">#ffffff</span>
+<span class="tok-key">nl.drawer.panel.width</span>             → <span class="tok-val">28rem</span>
+<span class="tok-key">nl.drawer.transition.duration</span>     → <span class="tok-val">nl.duration.slow</span>            → <span class="tok-val">300ms</span>
+<span class="tok-key">nl.drawer.transition.easing</span>       → <span class="tok-val">nl.easing.base</span>              → <span class="tok-val">cubic-bezier(0.4, 0, 0.2, 1)</span>
+<span class="tok-key">nl.drawer.focus.outline-color</span>     → <span class="tok-val">nl.focus.outline.color</span>      → <span class="tok-val">#5d45d6</span>`,
+        render() {
+          return `
+            <div class="demo-showcase">
+              <div class="demo-variant-grid">
+                <div class="demo-variant">
+                  <button class="demo-trigger" id="open-drawer-btn" type="button" onclick="openDrawer()">Gegevens wijzigen</button>
+                  <span class="demo-variant__label">Opent van rechts</span>
+                </div>
+              </div>
+              <div class="demo-result" id="drawer-result" hidden></div>
+            </div>`;
+        }
+      },
+
+      'calendar': {
+        name: 'Calendar',
+        description: 'Standalone kalenderweergave voor het selecteren van een datum. Implementeert het ARIA grid-patroon met volledige toetsenbordnavigatie. Week begint op maandag conform ISO 8601.',
+        storybookUrl: 'https://storybook.nldesignsystem.nl/?path=/docs/nl-calendar--docs',
+        figmaBody: `
+          <h3 class="section-heading-2">Eigenschappen</h3>
+          <ul>
+            <li><strong>value</strong>: ISO-datumstring <code>YYYY-MM-DD</code> voor de geselecteerde datum.</li>
+            <li><strong>min</strong> / <strong>max</strong>: ISO-datumstrings voor het selecteerbare bereik. Datums buiten het bereik zijn uitgeschakeld.</li>
+          </ul>
+          <h3 class="section-heading-2">Weergave</h3>
+          <p>De kalender toont altijd 6 weken, ook als de maand korter is. Dit voorkomt dat de lay-out verspringt bij maandwisseling.</p>
+          <h3 class="section-heading-2">Vandaag-indicator</h3>
+          <p>De huidige datum krijgt een gekleurde rand (geen achtergrond), zodat de geselecteerde datum visueel onderscheidbaar blijft van "vandaag" zonder uitsluitend kleur te gebruiken (WCAG 1.4.1).</p>`,
+        a11yBody: `
+          <p>De Calendar implementeert het <strong>ARIA APG Date Picker Dialog Pattern</strong> — kalendergedeelte — en voldoet aan WCAG 2.2 AA.</p>
+          <table class="a11y-table">
+            <thead><tr><th>Eigenschap / Toets</th><th>Waarde</th><th>Toelichting</th></tr></thead>
+            <tbody>
+              <tr><td>role (tabel)</td><td><code>grid</code></td><td>Kalender is een interactief 7-koloms grid.</td></tr>
+              <tr><td>role (rij)</td><td><code>row</code></td><td>Elke weekrij.</td></tr>
+              <tr><td>role (cel)</td><td><code>gridcell</code></td><td>Elke dagcel.</td></tr>
+              <tr><td>role (header)</td><td><code>columnheader</code></td><td>Dagletters Ma–Zo.</td></tr>
+              <tr><td>aria-selected</td><td><code>true/false</code></td><td>Geselecteerde datum.</td></tr>
+              <tr><td>aria-label (dag)</td><td>"1 maart 2026, vandaag"</td><td>Volledige datum + status voor screenreader.</td></tr>
+              <tr><td>Roving tabindex</td><td>Gefocuste dag = 0</td><td>Slechts één dag heeft tabindex="0".</td></tr>
+              <tr><td><kbd class="kbd">← →</kbd></td><td>dag ±1</td><td>Navigeer dag voor/terug.</td></tr>
+              <tr><td><kbd class="kbd">↑ ↓</kbd></td><td>dag ±7</td><td>Navigeer week voor/terug.</td></tr>
+              <tr><td><kbd class="kbd">Pg Up/Dn</kbd></td><td>maand ±1</td><td>Vorige/volgende maand.</td></tr>
+              <tr><td><kbd class="kbd">Shift+Pg</kbd></td><td>jaar ±1</td><td>Vorig/volgend jaar.</td></tr>
+              <tr><td><kbd class="kbd">Home/End</kbd></td><td>begin/eind week</td><td>Eerste/laatste dag van de huidige week.</td></tr>
+              <tr><td><kbd class="kbd">Enter</kbd> <kbd class="kbd">Space</kbd></td><td>selecteer</td><td>Selecteert de gefocuste datum.</td></tr>
+            </tbody>
+          </table>`,
+        tokenFile: 'tokens/components/calendar.json',
+        tokenCascade: `<span class="tok-comment">// Tier 3 → Tier 2 → Tier 1 resolutie</span>
+<span class="tok-key">nl.calendar.day-selected.background-color</span>  → <span class="tok-val">nl.action.primary.background-color</span> → <span class="tok-val">#5d45d6</span>
+<span class="tok-key">nl.calendar.day-today.border-color</span>         → <span class="tok-val">nl.action.primary.background-color</span> → <span class="tok-val">#5d45d6</span>
+<span class="tok-key">nl.calendar.day.size</span>                        → <span class="tok-val">nl.size.8</span>                           → <span class="tok-val">2rem</span>
+<span class="tok-key">nl.calendar.weekday.color</span>                   → <span class="tok-val">nl.color.gray.500</span>                   → <span class="tok-val">#6b7280</span>`,
+        render() {
+          const today = new Date();
+          return `
+            <div class="demo-showcase">
+              <div id="calendar-root"></div>
+              <div class="demo-result" id="calendar-result" hidden></div>
+            </div>`;
+        },
+        postRender() { initCalendar('calendar-root', null, null, handleCalendarSelect); }
+      },
+
+      'date-picker': {
+        name: 'Date Picker',
+        description: 'Invoerveld voor datums met een kalender-popup. Combineert Date Input Group en Calendar in een Dialog. Accepteert zowel handmatige tekstinvoer (dd-mm-jjjj) als calenderselectie.',
+        storybookUrl: 'https://storybook.nldesignsystem.nl/?path=/docs/nl-date-picker--docs',
+        figmaBody: `
+          <h3 class="section-heading-2">Eigenschappen</h3>
+          <ul>
+            <li><strong>value</strong>: ISO-datumstring <code>YYYY-MM-DD</code>.</li>
+            <li><strong>min</strong> / <strong>max</strong>: Selecteerbaar bereik.</li>
+            <li><strong>label</strong>: Toegankelijk label, gerenderd door Form Field.</li>
+          </ul>
+          <h3 class="section-heading-2">Invoerformaat</h3>
+          <p>Het tekstveld accepteert <code>dd-mm-jjjj</code>, <code>dd/mm/jjjj</code> en <code>dd.mm.jjjj</code>. Bij blur wordt het formaat genormaliseerd naar <code>dd-mm-jjjj</code>. Ongeldige invoer triggert een foutmelding via <code>role="alert"</code>.</p>
+          <h3 class="section-heading-2">Native fallback</h3>
+          <p>Op mobiele apparaten kan de implementatie terugvallen op <code>&lt;input type="date"&gt;</code> om de native datumkiezer van het besturingssysteem te gebruiken. Dit is een beslissing per organisatie.</p>`,
+        a11yBody: `
+          <p>De Date Picker combineert meerdere ARIA-patronen en voldoet aan <strong>WCAG 2.2 AA</strong>.</p>
+          <table class="a11y-table">
+            <thead><tr><th>Eigenschap / Toets</th><th>Waarde</th><th>Toelichting</th></tr></thead>
+            <tbody>
+              <tr><td>role (input)</td><td><code>combobox</code></td><td>Input met een popup-knop die een dialog opent.</td></tr>
+              <tr><td>aria-haspopup</td><td><code>dialog</code></td><td>Geeft aan dat de knop een dialoog opent.</td></tr>
+              <tr><td>aria-expanded</td><td><code>true/false</code></td><td>Huidige open/dicht toestand van de popup.</td></tr>
+              <tr><td>aria-controls</td><td>popup-ID</td><td>Koppelt input aan de kalender-popup.</td></tr>
+              <tr><td>role (popup)</td><td><code>dialog</code></td><td>De kalender-popup is een modale dialoog.</td></tr>
+              <tr><td><kbd class="kbd">↓</kbd> / <kbd class="kbd">F4</kbd></td><td>Opent popup</td><td>Opent de kalender vanuit het tekstveld.</td></tr>
+              <tr><td><kbd class="kbd">Esc</kbd></td><td>Sluit popup</td><td>Sluit de kalender, geeft focus terug aan het invoerveld.</td></tr>
+              <tr><td>Foutmelding</td><td><code>role="alert"</code></td><td>Ongeldige datum direct aangekondigd aan screenreader.</td></tr>
+            </tbody>
+          </table>`,
+        tokenFile: 'tokens/components/date-picker.json',
+        tokenCascade: `<span class="tok-comment">// Tier 3 → Tier 2 → Tier 1 resolutie</span>
+<span class="tok-key">nl.date-picker.input.focus-border-color</span>  → <span class="tok-val">nl.action.primary.background-color</span> → <span class="tok-val">#5d45d6</span>
+<span class="tok-key">nl.date-picker.popup.shadow</span>              → <span class="tok-val">0 8px 24px rgba(0,0,0,0.12)</span>
+<span class="tok-key">nl.date-picker.popup.border-radius</span>       → <span class="tok-val">nl.border.radius.lg</span>                 → <span class="tok-val">0.75rem</span>
+<span class="tok-key">nl.date-picker.input.border-color</span>        → <span class="tok-val">nl.color.gray.300</span>                   → <span class="tok-val">#d1d5db</span>`,
+        render() {
+          return `
+            <div class="demo-showcase">
+              <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-start">
+                <div>
+                  <label style="display:block;font-size:0.875rem;font-weight:600;color:#374151;margin-bottom:0.375rem" for="dp-geboorte">Geboortedatum</label>
+                  <div id="dp-geboorte-root"></div>
+                  <p style="margin-top:0.5rem;font-size:0.8125rem;color:#6b7280">Toets datum in of klik op het pictogram</p>
+                </div>
+                <div>
+                  <label style="display:block;font-size:0.875rem;font-weight:600;color:#374151;margin-bottom:0.375rem" for="dp-afspraak">Gewenste afspraakdatum</label>
+                  <div id="dp-afspraak-root"></div>
+                  <p style="margin-top:0.5rem;font-size:0.8125rem;color:#6b7280">Maximaal 6 maanden vooruit</p>
+                </div>
+              </div>
+              <div class="demo-result" id="dp-result" hidden></div>
+            </div>`;
+        },
+        postRender() {
+          initDatePicker('dp-geboorte-root', null, '1900-01-01', '2010-12-31', null, v => {
+            const r = document.getElementById('dp-result');
+            r.textContent = `Geboortedatum geselecteerd: ${v}`;
+            r.hidden = false;
+          });
+          const today = new Date();
+          const max = new Date(today); max.setMonth(max.getMonth() + 6);
+          const isoToday = today.toISOString().slice(0,10);
+          const isoMax   = max.toISOString().slice(0,10);
+          initDatePicker('dp-afspraak-root', null, isoToday, isoMax, null, v => {
+            const r = document.getElementById('dp-result');
+            r.textContent = `Afspraakdatum geselecteerd: ${v}`;
+            r.hidden = false;
+          });
+        }
+      },
+
+      'select-combobox': {
+        name: 'Select Combobox',
+        description: 'Zoekbare keuzelijst waarmee gebruikers kunnen typen om opties te filteren en vervolgens één optie kunnen selecteren. Geschikt voor grote lijsten zoals gemeenten, landen of categorieën.',
+        storybookUrl: 'https://storybook.nldesignsystem.nl/?path=/docs/nl-select-combobox--docs',
+        figmaBody: `
+          <h3 class="section-heading-2">Eigenschappen</h3>
+          <ul>
+            <li><strong>options</strong>: Array van <code>{ value, label, description? }</code>.</li>
+            <li><strong>value</strong>: Geselecteerde waarde (value-string).</li>
+            <li><strong>placeholder</strong>: Tekst die verschijnt wanneer niets geselecteerd is.</li>
+          </ul>
+          <h3 class="section-heading-2">Filtergedrag</h3>
+          <p>Filteren is hoofdletterongevoelig en zoekt in <code>label</code>. Bij grotere lijsten (>1000 items) overweeg virtualisatie via een <code>IntersectionObserver</code>-gebaseerde implementatie.</p>
+          <h3 class="section-heading-2">Wissen</h3>
+          <p>De wisknop (✕) verschijnt zodra een waarde geselecteerd of tekst ingetypt is. Klikken of <kbd>Delete</kbd> op de geselecteerde optie wist de selectie.</p>`,
+        a11yBody: `
+          <p>De Select Combobox implementeert het <strong>ARIA APG Combobox Pattern (List autocomplete)</strong> en voldoet aan WCAG 2.2 AA.</p>
+          <table class="a11y-table">
+            <thead><tr><th>Eigenschap / Toets</th><th>Waarde</th><th>Toelichting</th></tr></thead>
+            <tbody>
+              <tr><td>role (input)</td><td><code>combobox</code></td><td>Invoerveld gekoppeld aan een listbox.</td></tr>
+              <tr><td>aria-haspopup</td><td><code>listbox</code></td><td>Geeft het type popup-element aan.</td></tr>
+              <tr><td>aria-expanded</td><td><code>true/false</code></td><td>Toestand van de listbox.</td></tr>
+              <tr><td>aria-controls</td><td>listbox-ID</td><td>Koppelt input aan de listbox.</td></tr>
+              <tr><td>aria-autocomplete</td><td><code>list</code></td><td>Filtergedrag voor screenreaders.</td></tr>
+              <tr><td>aria-activedescendant</td><td>option-ID</td><td>Geeft de actieve optie aan zonder DOM-focus te verplaatsen.</td></tr>
+              <tr><td>role (popup)</td><td><code>listbox</code></td><td>Container met opties.</td></tr>
+              <tr><td>role (item)</td><td><code>option</code></td><td>Elk keuze-element.</td></tr>
+              <tr><td>aria-selected</td><td><code>true/false</code></td><td>Geselecteerde optie.</td></tr>
+              <tr><td><kbd class="kbd">↓ ↑</kbd></td><td>volgende/vorige</td><td>Navigeer door de opties.</td></tr>
+              <tr><td><kbd class="kbd">Enter</kbd></td><td>selecteer</td><td>Selecteert de actieve optie.</td></tr>
+              <tr><td><kbd class="kbd">Esc</kbd></td><td>sluit/wis</td><td>Sluit listbox; tweede keer wist de invoer.</td></tr>
+              <tr><td><kbd class="kbd">Home/End</kbd></td><td>eerste/laatste</td><td>Springt naar eerste of laatste optie in de lijst.</td></tr>
+            </tbody>
+          </table>`,
+        tokenFile: 'tokens/components/select-combobox.json',
+        tokenCascade: `<span class="tok-comment">// Tier 3 → Tier 2 → Tier 1 resolutie</span>
+<span class="tok-key">nl.select-combobox.option-active.background-color</span>   → <span class="tok-val">nl.color.blue.100</span>                   → <span class="tok-val">#dbeafe</span>
+<span class="tok-key">nl.select-combobox.option-selected.color</span>             → <span class="tok-val">nl.action.primary.background-color</span>  → <span class="tok-val">#5d45d6</span>
+<span class="tok-key">nl.select-combobox.listbox.shadow</span>                    → <span class="tok-val">0 4px 16px rgba(0,0,0,0.10)</span>
+<span class="tok-key">nl.select-combobox.input.focus-border-color</span>          → <span class="tok-val">nl.action.primary.background-color</span>  → <span class="tok-val">#5d45d6</span>`,
+        render() {
+          return `
+            <div class="demo-showcase">
+              <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-start">
+                <div style="min-width:280px;flex:1">
+                  <label style="display:block;font-size:0.875rem;font-weight:600;color:#374151;margin-bottom:0.375rem" id="gemeente-label">Uw gemeente</label>
+                  <div id="gemeente-combobox-root" aria-labelledby="gemeente-label"></div>
+                  <p style="margin-top:0.5rem;font-size:0.8125rem;color:#6b7280">Typ om te filteren (30 gemeenten beschikbaar)</p>
+                </div>
+              </div>
+              <div class="demo-result" id="combobox-result" hidden></div>
+            </div>`;
+        },
+        postRender() { initCombobox('gemeente-combobox-root', GEMEENTEN, null, handleComboboxSelect); }
+      }
+    };
+
+    /* =====================================================
+       PAGE INIT
+    ===================================================== */
+    function init() {
+      const params = new URLSearchParams(window.location.search);
+      const id     = params.get('id') || 'alert-dialog';
+      const comp   = components[id];
+      if (!comp) { document.getElementById('comp-title').textContent = 'Component niet gevonden'; return; }
+
+      document.title = `${comp.name} — NL Design System`;
+      document.getElementById('breadcrumb-current').textContent = comp.name;
+      document.getElementById('comp-title').textContent = comp.name;
+      document.getElementById('comp-label').textContent = comp.name;
+      document.getElementById('comp-description').textContent = comp.description;
+      document.getElementById('storybook-link').href = comp.storybookUrl;
+      document.getElementById('storybook-url').textContent = comp.storybookUrl.replace('https://','').split('?')[0];
+      document.getElementById('figma-body').innerHTML = comp.figmaBody;
+      document.getElementById('a11y-body').innerHTML = comp.a11yBody;
+      document.getElementById('token-file-label').textContent = comp.tokenFile;
+      document.getElementById('token-cascade').innerHTML = comp.tokenCascade;
+      document.getElementById('component-output').innerHTML = comp.render();
+      if (comp.postRender) comp.postRender();
+    }
+
+    /* =====================================================
+       ALERT DIALOG LOGIC
+    ===================================================== */
+    let alertDialogVariant = 'danger';
+    let alertDialogFirstFocus, alertDialogLastFocus;
+
+    function openAlertDialog(variant) {
+      alertDialogVariant = variant || 'danger';
+      const icon = document.querySelector('.nl-alert-dialog__icon');
+      if (variant === 'warning') {
+        icon.className = 'nl-alert-dialog__icon nl-alert-dialog__icon--warning';
+        icon.textContent = '⚠';
+        document.getElementById('alert-title').textContent = 'Sessie verloopt binnenkort';
+        document.getElementById('alert-desc').textContent = 'Uw sessie verloopt over 2 minuten door inactiviteit. Wilt u uw sessie verlengen?';
+        document.querySelector('#alert-confirm').className = 'nl-alert-dialog__btn nl-alert-dialog__btn--confirm';
+        document.querySelector('#alert-confirm').textContent = 'Sessie verlengen';
+      } else {
+        icon.className = 'nl-alert-dialog__icon nl-alert-dialog__icon--danger';
+        icon.textContent = '✕';
+        document.getElementById('alert-title').textContent = 'Aanvraag intrekken?';
+        document.getElementById('alert-desc').textContent = 'Uw aanvraag wordt definitief ingetrokken. De ingediende documenten worden verwijderd. Dit kan niet ongedaan worden gemaakt.';
+        document.querySelector('#alert-confirm').className = 'nl-alert-dialog__btn nl-alert-dialog__btn--danger';
+        document.querySelector('#alert-confirm').textContent = 'Intrekken';
+      }
+
+      const backdrop = document.getElementById('alert-dialog-backdrop');
+      backdrop.removeAttribute('hidden');
+      backdrop.removeAttribute('aria-hidden');
+      document.body.style.overflow = 'hidden';
+
+      const focusable = [...backdrop.querySelectorAll('button:not([disabled])')];
+      alertDialogFirstFocus = focusable[0];
+      alertDialogLastFocus  = focusable[focusable.length - 1];
+      alertDialogFirstFocus.focus();
+
+      document.addEventListener('keydown', alertDialogKeydown);
+    }
+
+    function closeAlertDialog() {
+      const backdrop = document.getElementById('alert-dialog-backdrop');
+      backdrop.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', alertDialogKeydown);
+      const trigger = document.getElementById(alertDialogVariant === 'warning' ? 'open-alert-warning' : 'open-alert-danger');
+      trigger?.focus();
+      const r = document.getElementById('alert-result');
+      r.textContent = 'Geannuleerd — aanvraag blijft actief.';
+      r.style.background = '#f0fdf4'; r.style.color = '#15803d'; r.style.borderColor = '#86efac';
+      r.hidden = false;
+    }
+
+    function confirmAlertDialog() {
+      const backdrop = document.getElementById('alert-dialog-backdrop');
+      backdrop.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', alertDialogKeydown);
+      const trigger = document.getElementById(alertDialogVariant === 'warning' ? 'open-alert-warning' : 'open-alert-danger');
+      trigger?.focus();
+      const r = document.getElementById('alert-result');
+      r.textContent = alertDialogVariant === 'warning' ? 'Sessie verlengd met 30 minuten.' : 'Aanvraag ingetrokken.';
+      r.style.background = alertDialogVariant === 'warning' ? '#f0fdf4' : '#fef2f2';
+      r.style.color      = alertDialogVariant === 'warning' ? '#15803d' : '#dc2626';
+      r.style.borderColor= alertDialogVariant === 'warning' ? '#86efac' : '#fca5a5';
+      r.hidden = false;
+    }
+
+    function alertDialogKeydown(e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeAlertDialog(); return; }
+      if (e.key === 'Tab') {
+        if (e.shiftKey && document.activeElement === alertDialogFirstFocus) {
+          e.preventDefault(); alertDialogLastFocus.focus();
+        } else if (!e.shiftKey && document.activeElement === alertDialogLastFocus) {
+          e.preventDefault(); alertDialogFirstFocus.focus();
+        }
+      }
+    }
+
+    /* =====================================================
+       DRAWER LOGIC
+    ===================================================== */
+    let drawerFirstFocus, drawerLastFocus;
+
+    function openDrawer() {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel    = document.getElementById('drawer-panel');
+      backdrop.removeAttribute('hidden');
+      panel.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+
+      const focusable = [...panel.querySelectorAll('button:not([disabled]),input,select,[tabindex]:not([tabindex="-1"])')];
+      drawerFirstFocus = focusable[0];
+      drawerLastFocus  = focusable[focusable.length - 1];
+      document.getElementById('drawer-close').focus();
+      document.addEventListener('keydown', drawerKeydown);
+    }
+
+    function closeDrawer(saved) {
+      const backdrop = document.getElementById('drawer-backdrop');
+      const panel    = document.getElementById('drawer-panel');
+      backdrop.setAttribute('hidden', '');
+      panel.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', drawerKeydown);
+      document.getElementById('open-drawer-btn')?.focus();
+      if (saved) {
+        const r = document.getElementById('drawer-result');
+        r.textContent = 'Gegevens opgeslagen.';
+        r.hidden = false;
+      }
+    }
+
+    function saveDrawer() { closeDrawer(true); }
+
+    function drawerKeydown(e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeDrawer(false); return; }
+      if (e.key === 'Tab') {
+        const panel = document.getElementById('drawer-panel');
+        const focusable = [...panel.querySelectorAll('button:not([disabled]),input,select,[tabindex]:not([tabindex="-1"])')];
+        const first = focusable[0], last = focusable[focusable.length-1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+
+    /* =====================================================
+       CALENDAR COMPONENT (pure JS)
+    ===================================================== */
+    function isSameDay(a, b) {
+      return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+    }
+
+    function startOfWeek(d) {
+      const r = new Date(d); const day = (r.getDay()+6)%7;
+      r.setDate(r.getDate()-day); r.setHours(0,0,0,0); return r;
+    }
+
+    function endOfWeek(d) { const r = startOfWeek(d); r.setDate(r.getDate()+6); return r; }
+
+    function isoDate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function parseIso(s) { const [y,m,d]=s.split('-'); return new Date(+y,+m-1,+d); }
+
+    function initCalendar(containerId, initialValue, opts, onSelect) {
+      opts = opts || {};
+      const container = document.getElementById(containerId);
+      const today = new Date();
+      const sel = initialValue ? parseIso(initialValue) : null;
+      let viewYear  = sel ? sel.getFullYear()  : today.getFullYear();
+      let viewMonth = sel ? sel.getMonth()     : today.getMonth();
+      let focused   = sel ? new Date(sel) : new Date(today);
+      let selected  = sel;
+      const minDate = opts.min ? parseIso(opts.min) : null;
+      const maxDate = opts.max ? parseIso(opts.max) : null;
+
+      function isDisabled(d) {
+        if (minDate && d < minDate) return true;
+        if (maxDate && d > maxDate) return true;
+        return false;
+      }
+
+      function buildGrid() {
+        const first = new Date(viewYear, viewMonth, 1);
+        const start = startOfWeek(first);
+        const rows = [];
+        for (let w=0; w<6; w++) {
+          const row=[];
+          for (let d=0; d<7; d++) {
+            const c=new Date(start); c.setDate(start.getDate()+w*7+d); row.push(c);
+          }
+          rows.push(row);
+        }
+        return rows;
+      }
+
+      function render() {
+        const grid = buildGrid();
+        const title = `${NL_MONTHS[viewMonth]} ${viewYear}`;
+        let html = `<div class="nl-calendar" id="${containerId}-cal">
+          <div class="nl-calendar__nav">
+            <button type="button" class="nl-calendar__nav-btn" data-nav="py" aria-label="Vorig jaar">«</button>
+            <button type="button" class="nl-calendar__nav-btn" data-nav="pm" aria-label="Vorige maand">‹</button>
+            <span class="nl-calendar__nav-title" aria-live="polite" aria-atomic="true">${title}</span>
+            <button type="button" class="nl-calendar__nav-btn" data-nav="nm" aria-label="Volgende maand">›</button>
+            <button type="button" class="nl-calendar__nav-btn" data-nav="ny" aria-label="Volgend jaar">»</button>
+          </div>
+          <table class="nl-calendar__grid" role="grid" aria-label="${title}">
+            <thead><tr role="row">`;
+        NL_WEEKDAYS_SHORT.forEach((d,i) => { html += `<th class="nl-calendar__weekday" role="columnheader" scope="col" abbr="${NL_WEEKDAYS_LONG[i]}">${d}</th>`; });
+        html += `</tr></thead><tbody role="rowgroup">`;
+        grid.forEach(week => {
+          html += `<tr role="row">`;
+          week.forEach(d => {
+            const iso = isoDate(d);
+            const outside  = d.getMonth() !== viewMonth;
+            const isToday  = isSameDay(d, today);
+            const isSel    = selected && isSameDay(d, selected);
+            const isFoc    = isSameDay(d, focused);
+            const disabled = isDisabled(d);
+            const label = `${d.getDate()} ${NL_MONTHS[d.getMonth()]} ${d.getFullYear()}${isToday?', vandaag':''}${isSel?', geselecteerd':''}`;
+            let cls = 'nl-calendar__day';
+            if (isToday) cls += ' nl-calendar__day--today';
+            if (outside) cls += ' nl-calendar__day--outside';
+            html += `<td class="nl-calendar__cell" role="gridcell">
+              <button type="button" class="${cls}"
+                tabindex="${isFoc?0:-1}"
+                aria-label="${label}"
+                aria-selected="${isSel?'true':'false'}"
+                ${disabled?'disabled':''}
+                data-date="${iso}">${d.getDate()}</button></td>`;
+          });
+          html += `</tr>`;
+        });
+        html += `</tbody></table></div>`;
+        container.innerHTML = html;
+        bindCalendarEvents();
+      }
+
+      function navigate(d) {
+        let m = viewMonth + d; let y = viewYear;
+        while (m>11){m-=12;y++;} while(m<0){m+=12;y--;}
+        viewMonth=m; viewYear=y;
+        const last = new Date(y, m+1, 0).getDate();
+        focused = new Date(y, m, Math.min(focused.getDate(), last));
+        render();
+      }
+
+      function navigateYear(d) {
+        viewYear += d;
+        focused = new Date(viewYear, viewMonth, focused.getDate());
+        render();
+      }
+
+      function bindCalendarEvents() {
+        container.querySelectorAll('[data-nav]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const n = btn.dataset.nav;
+            if(n==='pm') navigate(-1);
+            else if(n==='nm') navigate(1);
+            else if(n==='py') navigateYear(-1);
+            else if(n==='ny') navigateYear(1);
+          });
+        });
+        container.querySelectorAll('[data-date]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const d = parseIso(btn.dataset.date);
+            if(!isDisabled(d)) { selected=d; focused=d; if(onSelect) onSelect(isoDate(d)); render(); refocusDay(); }
+          });
+          btn.addEventListener('keydown', e => handleDayKeydown(e, btn.dataset.date));
+        });
+      }
+
+      function refocusDay() {
+        requestAnimationFrame(() => {
+          const btn = container.querySelector(`[data-date="${isoDate(focused)}"]`);
+          btn?.focus();
+        });
+      }
+
+      function handleDayKeydown(e, dateStr) {
+        let d = parseIso(dateStr); let next = new Date(d);
+        switch(e.key) {
+          case 'ArrowRight': next.setDate(next.getDate()+1); break;
+          case 'ArrowLeft':  next.setDate(next.getDate()-1); break;
+          case 'ArrowDown':  next.setDate(next.getDate()+7); break;
+          case 'ArrowUp':    next.setDate(next.getDate()-7); break;
+          case 'PageDown':   e.shiftKey ? next.setFullYear(next.getFullYear()+1) : next.setMonth(next.getMonth()+1); break;
+          case 'PageUp':     e.shiftKey ? next.setFullYear(next.getFullYear()-1) : next.setMonth(next.getMonth()-1); break;
+          case 'Home':       next = startOfWeek(d); break;
+          case 'End':        next = endOfWeek(d);   break;
+          case 'Enter': case ' ':
+            e.preventDefault();
+            if(!isDisabled(d)){ selected=d; focused=d; if(onSelect) onSelect(isoDate(d)); render(); refocusDay(); }
+            return;
+          default: return;
+        }
+        e.preventDefault();
+        focused = next; viewYear = next.getFullYear(); viewMonth = next.getMonth();
+        render(); refocusDay();
+      }
+
+      render();
+    }
+
+    function handleCalendarSelect(iso) {
+      const r = document.getElementById('calendar-result');
+      const d = parseIso(iso);
+      r.textContent = `Geselecteerde datum: ${d.getDate()} ${NL_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+      r.hidden = false;
+    }
+
+    /* =====================================================
+       DATE PICKER COMPONENT (pure JS)
+    ===================================================== */
+    function formatNlDisplay(iso) { const [y,m,d]=iso.split('-'); return `${d}-${m}-${y}`; }
+    function parseNlInput(s) {
+      const match = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);
+      if(!match) return null;
+      const d=+match[1], m=+match[2]-1, y=+match[3];
+      const dt = new Date(y,m,d);
+      if(dt.getFullYear()!==y||dt.getMonth()!==m||dt.getDate()!==d) return null;
+      return dt;
+    }
+
+    function initDatePicker(containerId, initialValue, minIso, maxIso, initialFocusDate, onSelect) {
+      const container = document.getElementById(containerId);
+      const uid = containerId.replace(/-/g,'');
+      const inputId  = `${uid}-input`;
+      const popupId  = `${uid}-popup`;
+      const calId    = `${uid}-cal-root`;
+      const errorId  = `${uid}-error`;
+      let isOpen = false;
+      let value  = initialValue || null;
+
+      function render() {
+        container.innerHTML = `
+          <div class="nl-date-picker" id="${uid}-root">
+            <div class="nl-date-picker__field">
+              <input id="${inputId}" type="text" inputmode="numeric"
+                class="nl-date-picker__input"
+                role="combobox" aria-expanded="${isOpen}" aria-haspopup="dialog"
+                aria-controls="${popupId}" aria-autocomplete="none"
+                placeholder="dd-mm-jjjj"
+                value="${value ? formatNlDisplay(value) : ''}" />
+              <button type="button" class="nl-date-picker__toggle"
+                aria-label="${value ? 'Geselecteerde datum: ' + formatNlDisplay(value) + '. Kies een andere datum.' : 'Kies een datum'}"
+                aria-expanded="${isOpen}" aria-haspopup="dialog"
+                onclick="dpToggle_${uid}()">&#128197;</button>
+            </div>
+            <p id="${errorId}" class="nl-date-picker__error" role="alert" style="display:none"></p>
+            <div id="${popupId}" class="nl-date-picker__popup" role="dialog" aria-modal="true"
+                 aria-label="Datum kiezen" ${isOpen?'':'hidden'}>
+              <div id="${calId}"></div>
+              <p class="nl-date-picker__hint">&#8592;&#8594;: dag &nbsp; Pg Up/Dn: maand &nbsp; Shift+Pg: jaar &nbsp; Home/End: week &nbsp; Enter: kies &nbsp; Esc: sluiten</p>
+            </div>
+          </div>`;
+        if (isOpen) { initCalendar(calId, value, {min:minIso, max:maxIso}, dpSelect); }
+        bindDpEvents();
+      }
+
+      window[`dpToggle_${uid}`] = () => { isOpen ? dpClose() : dpOpen(); };
+
+      function dpOpen() { isOpen=true; render(); requestAnimationFrame(()=>{ container.querySelector(`[data-date]`)?.focus(); }); }
+      function dpClose() { isOpen=false; render(); document.getElementById(inputId)?.focus(); }
+
+      function dpSelect(iso) { value=iso; isOpen=false; render(); document.getElementById(inputId)?.focus(); if(onSelect) onSelect(iso); }
+
+      function bindDpEvents() {
+        const input = document.getElementById(inputId);
+        if(!input) return;
+        input.addEventListener('blur', () => {
+          setTimeout(() => {
+            const v = input.value.trim();
+            if(!v){ value=null; clearError(); if(onSelect) onSelect(null); return; }
+            const parsed = parseNlInput(v);
+            if(parsed){ value=isoDate(parsed); input.value=formatNlDisplay(value); clearError(); if(onSelect) onSelect(value); }
+            else { showError('Voer een geldige datum in (dd-mm-jjjj).'); }
+          }, 200);
+        });
+        input.addEventListener('keydown', e => {
+          if(e.key==='ArrowDown'||e.key==='F4'){ e.preventDefault(); dpOpen(); }
+          if(e.key==='Escape'&&isOpen){ e.preventDefault(); dpClose(); }
+          if(e.key==='Enter'){ input.blur(); }
+        });
+        document.addEventListener('keydown', dpEscHandler);
+      }
+
+      function dpEscHandler(e) { if(e.key==='Escape'&&isOpen){ dpClose(); } }
+      function showError(msg) { const el=document.getElementById(errorId); if(el){ el.textContent=msg; el.style.display='block'; } }
+      function clearError()   { const el=document.getElementById(errorId); if(el){ el.textContent='';  el.style.display='none'; } }
+
+      render();
+    }
+
+    /* =====================================================
+       SELECT COMBOBOX COMPONENT (pure JS)
+    ===================================================== */
+    function initCombobox(containerId, options, initialValue, onSelect) {
+      const container = document.getElementById(containerId);
+      const uid = containerId.replace(/-/g,'');
+      const inputId   = `${uid}-input`;
+      const listboxId = `${uid}-listbox`;
+      let isOpen     = false;
+      let activeIdx  = -1;
+      let selected   = initialValue || null;
+      let inputText  = initialValue ? (options.find(o=>o.value===initialValue)||{label:''}).label : '';
+      let filtered   = [...options];
+      let _preventFocusOpen = false;
+
+      function filter(q) { filtered = q.trim() ? options.filter(o=>o.label.toLowerCase().includes(q.toLowerCase())) : [...options]; }
+
+      function optId(i) { return `${listboxId}-opt-${i}`; }
+
+      function render() {
+        // Preserve focus state before destroying the DOM
+        const hadFocus = document.activeElement?.id === inputId;
+        const cursorPos = hadFocus ? document.activeElement.selectionStart : null;
+        container.innerHTML = `
+          <div class="nl-select-combobox">
+            <div class="nl-select-combobox__field">
+              <input id="${inputId}" type="text" class="nl-select-combobox__input"
+                role="combobox" aria-expanded="${isOpen}" aria-haspopup="listbox"
+                aria-controls="${listboxId}" aria-autocomplete="list"
+                ${activeIdx>=0 ? `aria-activedescendant="${optId(activeIdx)}"` : ''}
+                placeholder="Zoek of kies een gemeente…"
+                value="${inputText.replace(/"/g,'&quot;')}" />
+              ${(selected||inputText) ? `<button type="button" class="nl-select-combobox__clear" aria-label="Selectie wissen" tabindex="-1" id="${uid}-clear">✕</button>` : ''}
+              <span class="nl-select-combobox__indicator" aria-hidden="true">▾</span>
+            </div>
+            <ul id="${listboxId}" class="nl-select-combobox__listbox" role="listbox" aria-label="Gemeenten" ${isOpen?'':'hidden'}>
+              ${filtered.length===0
+                ? `<li class="nl-select-combobox__no-results" role="option" aria-selected="false">Geen resultaten gevonden</li>`
+                : filtered.map((o,i) => {
+                    const isSel = o.value===selected;
+                    const isAct = i===activeIdx;
+                    return `<li id="${optId(i)}" role="option" class="nl-select-combobox__option${isAct?' nl-select-combobox__option--active':''}"
+                      aria-selected="${isSel}" data-value="${o.value}" data-label="${o.label.replace(/"/g,'&quot;')}">
+                      <span>${o.label}</span>${isSel?`<span class="nl-select-combobox__option-check">✓</span>`:''}
+                    </li>`;
+                  }).join('')}
+            </ul>
+          </div>`;
+        bindCbEvents();
+        // Restore focus to prevent blur-triggered close after DOM replacement
+        if (hadFocus) {
+          const newInput = document.getElementById(inputId);
+          if (newInput) {
+            _preventFocusOpen = true;
+            newInput.focus();
+            if (cursorPos !== null) newInput.setSelectionRange(cursorPos, cursorPos);
+          }
+        }
+      }
+
+      function open()  { isOpen=true; activeIdx=selected?filtered.findIndex(o=>o.value===selected):-1; render(); }
+      function close() { isOpen=false; activeIdx=-1; render(); }
+
+      function selectOpt(o) {
+        selected=o.value; inputText=o.label;
+        if(onSelect) onSelect(o.value, o.label);
+        close();
+        document.getElementById(inputId)?.focus();
+      }
+
+      function scrollActive() {
+        requestAnimationFrame(()=>{ const el=document.getElementById(optId(activeIdx)); el?.scrollIntoView({block:'nearest'}); });
+      }
+
+      function bindCbEvents() {
+        const input = document.getElementById(inputId);
+        if(!input) return;
+        input.addEventListener('focus', () => {
+          if (_preventFocusOpen) { _preventFocusOpen = false; return; }
+          filter(inputText);
+          open();
+        });
+        input.addEventListener('input', e => {
+          inputText = e.target.value;
+          if(selected){ const cur=options.find(o=>o.value===selected); if(!cur||cur.label!==inputText){ selected=null; } }
+          filter(inputText); activeIdx=-1; isOpen=true; render();
+        });
+        input.addEventListener('blur', () => {
+          setTimeout(()=>{
+            if(!container.contains(document.activeElement)){
+              if(selected){ inputText=options.find(o=>o.value===selected)?.label||''; }
+              else if(inputText&&!options.find(o=>o.label===inputText)){ inputText=''; }
+              close();
+            }
+          }, 150);
+        });
+        input.addEventListener('keydown', e => {
+          if(e.key==='ArrowDown'){ e.preventDefault(); if(!isOpen){filter(inputText);open();} else { activeIdx=Math.min(activeIdx+1,filtered.length-1); render(); scrollActive(); } }
+          else if(e.key==='ArrowUp'){ e.preventDefault(); activeIdx=Math.max(activeIdx-1,0); render(); scrollActive(); }
+          else if(e.key==='Home'&&isOpen){ e.preventDefault(); activeIdx=0; render(); scrollActive(); }
+          else if(e.key==='End'&&isOpen){ e.preventDefault(); activeIdx=filtered.length-1; render(); scrollActive(); }
+          else if(e.key==='Enter'){ e.preventDefault(); if(isOpen&&activeIdx>=0&&filtered[activeIdx]) selectOpt(filtered[activeIdx]); }
+          else if(e.key==='Escape'){ if(isOpen){ e.preventDefault(); if(!selected){inputText='';} close(); } }
+          else if(e.key==='Tab'){ close(); }
+        });
+
+        document.querySelectorAll(`#${listboxId} [role="option"]`).forEach((li,i) => {
+          li.addEventListener('mousedown', e => e.preventDefault());
+          li.addEventListener('click', () => selectOpt({value:li.dataset.value,label:li.dataset.label}));
+        });
+        container.querySelector('.nl-select-combobox__indicator')?.addEventListener('mousedown', e => e.preventDefault());
+        container.querySelector('.nl-select-combobox__indicator')?.addEventListener('click', () => {
+          if (isOpen) { close(); document.getElementById(inputId)?.focus(); }
+          else { document.getElementById(inputId)?.focus(); }
+        });
+
+        const clearBtn = document.getElementById(`${uid}-clear`);
+        clearBtn?.addEventListener('click', () => { selected=null; inputText=''; filter(''); close(); document.getElementById(inputId)?.focus(); if(onSelect) onSelect(null,null); });
+      }
+
+      render();
+    }
+
+    function handleComboboxSelect(value, label) {
+      const r = document.getElementById('combobox-result');
+      r.textContent = `Geselecteerde gemeente: ${label} (value: "${value}")`;
+      r.hidden = false;
+    }
+
+    /* =====================================================
+       BOOT
+    ===================================================== */
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+
+</body>
+</html>

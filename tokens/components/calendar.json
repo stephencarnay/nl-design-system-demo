@@ -1,0 +1,49 @@
+{
+  "nl": {
+    "calendar": {
+      "background-color":    { "value": "{nl.color.white}" },
+      "border-color":        { "value": "{nl.color.gray.200}" },
+      "border-radius":       { "value": "{nl.border.radius.lg}" },
+      "padding":             { "value": "{nl.size.4}" },
+      "nav": {
+        "button-size":           { "value": "{nl.size.8}" },
+        "button-border-radius":  { "value": "{nl.border.radius.base}" },
+        "button-hover-bg":       { "value": "{nl.color.gray.100}" },
+        "title-font-weight":     { "value": "{nl.font.weight.bold}" },
+        "title-font-size":       { "value": "{nl.font.size.base}" }
+      },
+      "weekday": {
+        "font-size":   { "value": "{nl.font.size.xs}" },
+        "font-weight": { "value": "{nl.font.weight.bold}" },
+        "color":       { "value": "{nl.color.gray.500}" }
+      },
+      "day": {
+        "size":          { "value": "{nl.size.8}" },
+        "border-radius": { "value": "{nl.border.radius.full}" },
+        "font-size":     { "value": "{nl.font.size.sm}" },
+        "color":         { "value": "{nl.color.gray.900}" },
+        "hover-bg":      { "value": "{nl.color.gray.100}" }
+      },
+      "day-today": {
+        "border-color":  { "value": "{nl.action.primary.background-color}" },
+        "font-weight":   { "value": "{nl.font.weight.bold}" }
+      },
+      "day-selected": {
+        "background-color": { "value": "{nl.action.primary.background-color}" },
+        "color":            { "value": "{nl.color.white}" }
+      },
+      "day-outside": {
+        "color": { "value": "{nl.color.gray.400}" }
+      },
+      "day-disabled": {
+        "color":  { "value": "{nl.color.gray.300}" },
+        "cursor": { "value": "not-allowed" }
+      },
+      "focus": {
+        "outline-color":  { "value": "{nl.focus.outline.color}" },
+        "outline-width":  { "value": "{nl.focus.outline.width}" },
+        "outline-offset": { "value": "{nl.focus.outline.offset}" }
+      }
+    }
+  }
+}
